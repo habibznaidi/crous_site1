@@ -1,0 +1,2098 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Présentation — CROUS Versailles</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ── Reset & Base ───────────────────────────────────────── */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --red: #E30613;
+      --red-d: #b50410;
+      --red-l: #fde8ea;
+      --dark: #0f0f14;
+      --dark2: #1a1a26;
+      --mid: #2a2a3a;
+      --white: #ffffff;
+      --off: #f5f5f7;
+      --muted: rgba(255, 255, 255, 0.5);
+      --gold: #f59e0b;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 18px;
+    }
+
+    /* ── Slides Container ───────────────────────────────────── */
+    #deck {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 56px 72px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      transform: translateY(24px);
+      overflow: hidden;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: all;
+      transform: translateY(0);
+    }
+
+    /* ── Progress ───────────────────────────────────────────── */
+    #progress-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      background: var(--red);
+      transition: width 0.4s ease;
+      z-index: 100;
+    }
+
+    #slide-counter {
+      position: fixed;
+      bottom: 20px;
+      right: 28px;
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.4);
+      z-index: 100;
+      letter-spacing: 1px;
+    }
+
+    /* ── Navigation ─────────────────────────────────────────── */
+    #nav-prev,
+    #nav-next {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: white;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      transition: background 0.2s;
+    }
+
+    #nav-prev {
+      left: 16px;
+    }
+
+    #nav-next {
+      right: 16px;
+    }
+
+    #nav-prev:hover,
+    #nav-next:hover {
+      background: rgba(227, 6, 19, 0.4);
+    }
+
+    /* ══════════════════════════════════════════════════════════
+   SLIDE TYPES
+══════════════════════════════════════════════════════════ */
+
+    /* ── 1. Cover ───────────────────────────────────────────── */
+    .slide-cover {
+      background: var(--dark);
+      background-image:
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(227, 6, 19, 0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 20% 80%, rgba(227, 6, 19, 0.08) 0%, transparent 60%);
+      text-align: center;
+      gap: 0;
+    }
+
+    .cover-tag {
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--red);
+      background: rgba(227, 6, 19, 0.12);
+      border: 1px solid rgba(227, 6, 19, 0.25);
+      padding: 6px 18px;
+      border-radius: 999px;
+      margin-bottom: 28px;
+      display: inline-block;
+    }
+
+    .cover-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+
+    .cover-title span {
+      color: var(--red);
+    }
+
+    .cover-subtitle {
+      font-size: 1.15rem;
+      color: var(--muted);
+      margin-bottom: 48px;
+      font-weight: 300;
+      max-width: 600px;
+    }
+
+    .cover-team {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .team-chip {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.75);
+      font-weight: 500;
+    }
+
+    .team-chip.me {
+      background: rgba(227, 6, 19, 0.15);
+      border-color: rgba(227, 6, 19, 0.3);
+      color: #ff8088;
+    }
+
+    .cover-deco {
+      position: absolute;
+      right: -60px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      border: 80px solid rgba(227, 6, 19, 0.06);
+      pointer-events: none;
+    }
+
+    .cover-deco2 {
+      position: absolute;
+      left: -80px;
+      bottom: -80px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      border: 60px solid rgba(227, 6, 19, 0.04);
+      pointer-events: none;
+    }
+
+    .cover-logo {
+      height: 90px;
+      margin-bottom: 24px;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.3));
+      animation: logo-float 4s ease-in-out infinite;
+      z-index: 10;
+    }
+
+    @keyframes logo-float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .diagram-img {
+      max-width: 90%;
+      max-height: 72vh;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      object-fit: contain;
+      background: rgba(255, 255, 255, 0.02);
+      padding: 12px;
+      transition: transform 0.3s ease;
+    }
+
+    .diagram-img:hover {
+      transform: scale(1.02);
+    }
+
+    .site-preview {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 12px;
+      margin-top: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .project-cap {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 8px;
+      margin-top: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .tech-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 20px;
+      padding-top: 15px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      align-items: center;
+    }
+
+    .tech-logo {
+      height: 48px;
+      width: auto;
+      transition: transform 0.3s ease;
+    }
+
+    .tech-logo:hover {
+      transform: translateY(-5px) scale(1.1);
+    }
+
+    .diagram-img {
+      cursor: zoom-in;
+    }
+
+    /* ── 2. Modal Fullscreen ────────────────────────────────── */
+    #image-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.95);
+      backdrop-filter: blur(12px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      cursor: zoom-out;
+    }
+
+    #image-modal.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    #image-modal img {
+      max-width: 95vw;
+      max-height: 95vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+      transform: scale(0.9);
+      transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    #image-modal.active img {
+      transform: scale(1);
+    }
+
+    #modal-close {
+      position: absolute;
+      top: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    #modal-close:hover {
+      background: var(--red);
+    }
+
+    /* ── 2. Section Header ──────────────────────────────────── */
+    .slide-section {
+      background: var(--red);
+      background-image:
+        radial-gradient(ellipse 60% 80% at 80% 50%, rgba(0, 0, 0, 0.3) 0%, transparent 70%);
+      justify-content: center;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .section-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 8rem;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.12);
+      line-height: 1;
+      position: absolute;
+      right: 72px;
+      bottom: 40px;
+    }
+
+    .section-label {
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.65);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+      max-width: 700px;
+    }
+
+    /* ── 3. Content slides ──────────────────────────────────── */
+    .slide-content {
+      background: var(--dark);
+      background-image:
+        radial-gradient(ellipse 60% 50% at 90% 10%, rgba(227, 6, 19, 0.07) 0%, transparent 60%);
+      align-items: flex-start;
+      text-align: left;
+      gap: 0;
+    }
+
+    .slide-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .slide-icon {
+      width: 46px;
+      height: 46px;
+      background: rgba(227, 6, 19, 0.15);
+      border: 1px solid rgba(227, 6, 19, 0.3);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .slide-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.3px;
+    }
+
+    .slide-body {
+      width: 100%;
+      flex: 1;
+    }
+
+    /* ── Grid 2 col ─────────────────────────────────────────── */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      width: 100%;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 18px;
+      width: 100%;
+    }
+
+    /* ── Card ───────────────────────────────────────────────── */
+    .card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 22px 24px;
+    }
+
+    .card-red {
+      background: rgba(227, 6, 19, 0.08);
+      border-color: rgba(227, 6, 19, 0.2);
+    }
+
+    .card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--red);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .card-title-white {
+      font-family: 'Syne', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    /* ── List items ─────────────────────────────────────────── */
+    .item-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .item-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.75);
+      line-height: 1.6;
+    }
+
+    .item-list li::before {
+      content: '▸';
+      color: var(--red);
+      font-size: 12px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .item-list li strong {
+      color: var(--white);
+    }
+
+    /* ── Tag ────────────────────────────────────────────────── */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+      font-weight: 500;
+    }
+
+    .tag-red {
+      background: rgba(227, 6, 19, 0.15);
+      border-color: rgba(227, 6, 19, 0.3);
+      color: #ff8088;
+    }
+
+    .tag-green {
+      background: rgba(22, 163, 74, 0.15);
+      border-color: rgba(22, 163, 74, 0.3);
+      color: #4ade80;
+    }
+
+    .tag-blue {
+      background: rgba(59, 130, 246, 0.15);
+      border-color: rgba(59, 130, 246, 0.3);
+      color: #93c5fd;
+    }
+
+    .tag-gold {
+      background: rgba(245, 158, 11, 0.15);
+      border-color: rgba(245, 158, 11, 0.3);
+      color: #fbbf24;
+    }
+
+    .tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    /* ── Person card ────────────────────────────────────────── */
+    .person-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .person-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .av-red {
+      background: rgba(227, 6, 19, 0.25);
+      color: #ff8088;
+      border: 2px solid rgba(227, 6, 19, 0.4);
+    }
+
+    .av-blue {
+      background: rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
+      border: 2px solid rgba(59, 130, 246, 0.35);
+    }
+
+    .av-green {
+      background: rgba(22, 163, 74, 0.2);
+      color: #4ade80;
+      border: 2px solid rgba(22, 163, 74, 0.35);
+    }
+
+    .av-gold {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fbbf24;
+      border: 2px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .av-purple {
+      background: rgba(139, 92, 246, 0.2);
+      color: #c4b5fd;
+      border: 2px solid rgba(139, 92, 246, 0.35);
+    }
+
+    .person-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--white);
+    }
+
+    .person-role {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* ── DB Table ───────────────────────────────────────────── */
+    .db-table {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .db-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .db-name {
+      font-family: 'DM Sans', monospace;
+      font-weight: 600;
+      color: var(--white);
+      min-width: 160px;
+    }
+
+    .db-cols {
+      color: var(--muted);
+      font-size: 12px;
+      flex: 1;
+    }
+
+    .db-badge {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* ── MVC diagram ────────────────────────────────────────── */
+    .mvc-flow {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .mvc-box {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 18px 14px;
+      text-align: center;
+    }
+
+    .mvc-box.mvc-m {
+      border-color: rgba(59, 130, 246, 0.4);
+      background: rgba(59, 130, 246, 0.08);
+    }
+
+    .mvc-box.mvc-v {
+      border-color: rgba(22, 163, 74, 0.4);
+      background: rgba(22, 163, 74, 0.08);
+    }
+
+    .mvc-box.mvc-c {
+      border-color: rgba(227, 6, 19, 0.4);
+      background: rgba(227, 6, 19, 0.08);
+    }
+
+    .mvc-letter {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .mvc-m .mvc-letter {
+      color: #93c5fd;
+    }
+
+    .mvc-v .mvc-letter {
+      color: #4ade80;
+    }
+
+    .mvc-c .mvc-letter {
+      color: #ff8088;
+    }
+
+    .mvc-word {
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 8px;
+    }
+
+    .mvc-desc {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .mvc-arrow {
+      font-size: 1.4rem;
+      color: rgba(255, 255, 255, 0.25);
+      padding: 0 8px;
+      flex-shrink: 0;
+    }
+
+    /* ── Stat boxes ─────────────────────────────────────────── */
+    .stat-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--red);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    /* ── Quote ──────────────────────────────────────────────── */
+    .quote-block {
+      background: rgba(227, 6, 19, 0.08);
+      border-left: 4px solid var(--red);
+      border-radius: 0 12px 12px 0;
+      padding: 16px 20px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.75);
+      font-style: italic;
+      line-height: 1.6;
+      margin-top: 12px;
+    }
+
+    /* ── Closing ────────────────────────────────────────────── */
+    .slide-closing {
+      background: var(--dark);
+      background-image:
+        radial-gradient(ellipse 70% 60% at 50% 50%, rgba(227, 6, 19, 0.15) 0%, transparent 65%);
+      text-align: center;
+      gap: 24px;
+    }
+
+    .closing-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.5px;
+    }
+
+    .closing-title span {
+      color: var(--red);
+    }
+
+    /* ── Divider ────────────────────────────────────────────── */
+    .divider {
+      width: 48px;
+      height: 3px;
+      background: var(--red);
+      border-radius: 999px;
+      margin: 12px 0;
+    }
+
+    /* ── Spacing helpers ────────────────────────────────────── */
+    .mt-8 {
+      margin-top: 8px;
+    }
+
+    .mt-12 {
+      margin-top: 12px;
+    }
+
+    .mt-16 {
+      margin-top: 16px;
+    }
+
+    .mt-20 {
+      margin-top: 20px;
+    }
+
+    .gap-8 {
+      gap: 8px;
+    }
+
+    /* ── Two-col layout for person slides ───────────────────── */
+    .person-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 24px;
+      width: 100%;
+    }
+
+    .person-info {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .big-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      margin-bottom: 4px;
+    }
+
+    .person-features {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .feature-emoji {
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .feature-text {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.75);
+      line-height: 1.45;
+    }
+
+    .feature-text strong {
+      color: var(--white);
+      display: block;
+      font-size: 13px;
+    }
+
+    /* ── Keyboard hint ──────────────────────────────────────── */
+    #keys-hint {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.25);
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      z-index: 100;
+    }
+
+    .key {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: 11px;
+    }
+
+    /* ── Flex helpers ───────────────────────────────────────── */
+    .flex-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .flex-row {
+      display: flex;
+      flex-direction: row;
+      gap: 16px;
+    }
+
+    .w-full {
+      width: 100%;
+    }
+
+    /* ── Text helpers ───────────────────────────────────────── */
+    .text-red {
+      color: var(--red);
+    }
+
+    .text-white {
+      color: var(--white);
+    }
+
+    .text-muted {
+      color: var(--muted);
+    }
+
+    .text-sm {
+      font-size: 15px;
+    }
+
+    .text-xs {
+      font-size: 11px;
+    }
+
+    .font-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+    }
+
+    /* Numbered section badge */
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(227, 6, 19, 0.12);
+      border: 1px solid rgba(227, 6, 19, 0.25);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      color: var(--red);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="deck">
+
+    <!-- ══════════════════════════════════════════
+       SLIDE 1 — COVER
+  ══════════════════════════════════════════ -->
+    <div class="slide slide-cover active" data-index="0">
+      <div class="cover-deco"></div>
+      <div class="cover-deco2"></div>
+      <img src="Logo_Crous_vectorisé.svg.png" alt="Logo CROUS" class="cover-logo">
+      <span class="cover-tag">Licence ATC-STIC · Projet Web</span>
+      <h1 class="cover-title">Plateforme de commande<br><span>CROUS Versailles</span></h1>
+      <p class="cover-subtitle">Système de commande de repas en ligne pour les étudiants du restaurant universitaire de
+        Versailles</p>
+      <div class="cover-team">
+        <span class="team-chip me">Habib — Menu · Commandes · Paiement</span>
+        <span class="team-chip">Rayen — Forum · FAQ</span>
+        <span class="team-chip">Yassine — Auth · Utilisateurs</span>
+        <span class="team-chip">Steve & Marc — Réclamations & Avis</span>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+       SLIDE 2 — PLAN
+  ══════════════════════════════════════════ -->
+    <div class="slide slide-content" data-index="1">
+      <div class="slide-header">
+        <div class="slide-icon">📋</div>
+        <h2 class="slide-title">Plan de la présentation</h2>
+      </div>
+      <div class="slide-body grid-2">
+        <div class="flex-col" style="gap:10px;">
+          <div class="card">
+            <div class="card-title">01 — Introduction</div>
+            <ul class="item-list mt-8">
+              <li>Contexte et objectifs du projet</li>
+              <li>Présentation du site</li>
+              <li>Analyse des besoins</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title">02 — Étude préalable</div>
+            <ul class="item-list mt-8">
+              <li>Problèmes actuels au CROUS</li>
+              <li>Besoins fonctionnels identifiés</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title">03 — Conception</div>
+            <ul class="item-list mt-8">
+              <li>Architecture MVC</li>
+              <li>Structure des données</li>
+              <li>Technologies utilisées</li>
+            </ul>
+          </div>
+        </div>
+        <div class="flex-col" style="gap:10px;">
+          <div class="card">
+            <div class="card-title">04 — Réalisation</div>
+            <ul class="item-list mt-8">
+              <li>Habib — Menu, Commandes, Paiement</li>
+              <li>Rayen — Forum, FAQ</li>
+              <li>Yassine — Auth, Utilisateurs</li>
+              <li>Steve &amp; Marc — Réclamations & Avis</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title">05 — Bilan</div>
+            <ul class="item-list mt-8">
+              <li>Difficultés rencontrées & Solutions apportées</li>
+              <li>Méthode de travail</li>
+              <li>Améliorations futures</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+       SECTION 01 — INTRODUCTION
+  ══════════════════════════════════════════ -->
+    <div class="slide slide-section" data-index="2">
+      <span class="section-label">Section 01</span>
+      <h2 class="section-title">Introduction</h2>
+      <div class="section-num">01</div>
+    </div>
+
+    <!-- SLIDE — Contexte -->
+    <div class="slide slide-content" data-index="3">
+      <div class="slide-header">
+        <div class="slide-icon">🏛️</div>
+        <h2 class="slide-title">Contexte du projet</h2>
+      </div>
+      <div class="slide-body grid-2">
+        <div class="flex-col" style="gap:14px;">
+          <div class="card card-red">
+            <div class="card-title">Le CROUS de Versailles</div>
+            <ul class="item-list mt-8">
+              <li>Restaurant universitaire pour étudiants</li>
+              <li>Repas à <strong>1 €</strong> pour les boursiers, <strong>3,30 €</strong> sinon</li>
+              <li>Système de <strong>6 points</strong> par repas</li>
+              <li>Paiement via le compte <strong>Izly</strong></li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title">Problème actuel</div>
+            <ul class="item-list mt-8">
+              <li>Files d'attente longues le midi</li>
+              <li>Gaspillage alimentaire important</li>
+              <li>Aucun système de précommande</li>
+              <li>Communication difficile étudiant ↔ CROUS</li>
+            </ul>
+          </div>
+        </div>
+        <div class="flex-col" style="gap:14px;">
+          <div class="card">
+            <div class="card-title">Notre solution</div>
+            <ul class="item-list mt-8">
+              <li>Plateforme web de <strong>commande en ligne</strong></li>
+              <li>Composer son repas depuis son téléphone</li>
+              <li>Payer via Izly avant d'arriver</li>
+              <li>Récupérer sans attente grâce au <strong>créneau horaire</strong></li>
+              <li>Réduire le gaspillage grâce aux stocks en temps réel</li>
+            </ul>
+          </div>
+          <div class="quote-block">
+            « Commander son repas CROUS en ligne, payer avec Izly, récupérer sans attendre. »
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE — Objectifs -->
+    <div class="slide slide-content" data-index="4">
+      <div class="slide-header">
+        <div class="slide-icon">🎯</div>
+        <h2 class="slide-title">Objectifs du projet</h2>
+      </div>
+      <div class="slide-body grid-3">
+        <div class="card card-red">
+          <div class="card-title">Étudiant</div>
+          <ul class="item-list mt-8">
+            <li>Consulter le menu du jour</li>
+            <li>Composer son repas à 6 points</li>
+            <li>Payer en ligne via Izly</li>
+            <li>Choisir un créneau de retrait</li>
+            <li>Suivre ses commandes</li>
+            <li>Laisser des avis et réclamations</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">Personnel CROUS</div>
+          <ul class="item-list mt-8">
+            <li>Gérer les menus chaque jour</li>
+            <li>Suivre les commandes en temps réel</li>
+            <li>Mettre à jour les statuts</li>
+            <li>Gérer les stocks et disponibilités</li>
+            <li>Consulter les statistiques</li>
+            <li>Traiter réclamations et avis</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">Technique</div>
+          <ul class="item-list mt-8">
+            <li>Architecture MVC propre</li>
+            <li>PHP + MySQL sur XAMPP</li>
+            <li>Interface responsive</li>
+            <li>Sécurité : sessions, CAPTCHA, mail</li>
+            <li>Travail collaboratif Git</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE — Présentation du site -->
+    <div class="slide slide-content" data-index="5">
+      <div class="slide-header">
+        <div class="slide-icon">🗺️</div>
+        <h2 class="slide-title">Présentation du site — Vue d'ensemble</h2>
+      </div>
+      <div class="slide-body grid-2">
+        <div class="flex-col" style="gap:12px;">
+          <div class="card">
+            <div class="card-title-white">Interface Étudiant</div>
+            <div class="tags-row mt-8">
+              <span class="tag">🏠 Accueil</span>
+              <span class="tag">🍽️ Menu du jour</span>
+              <span class="tag">📦 Mes commandes</span>
+              <span class="tag">📝 Réclamations</span>
+              <span class="tag">⭐ Avis</span>
+              <span class="tag">💬 Forum</span>
+              <span class="tag">❓ FAQ</span>
+              <span class="tag">👤 Mon compte</span>
+            </div>
+            <img src="vue_front.png" alt="Aperçu Front-end" class="site-preview diagram-img">
+          </div>
+          <div class="card card-red">
+            <div class="card-title">Interface Admin (Back-office)</div>
+            <div class="tags-row mt-8">
+              <span class="tag">📊 Dashboard</span>
+              <span class="tag">🗓️ Gestion menus</span>
+              <span class="tag">📦 Commandes reçues</span>
+              <span class="tag">📈 Statistiques</span>
+              <span class="tag">👥 Utilisateurs</span>
+              <span class="tag">💬 Forum</span>
+              <span class="tag">❓ FAQ</span>
+              <span class="tag">📝 Réclamations</span>
+              <span class="tag">⭐ Avis</span>
+            </div>
+            <img src="vue_back.png" alt="Aperçu Back-office" class="site-preview diagram-img">
+          </div>
+        </div>
+        <div class="flex-col" style="gap:12px;">
+          <div class="card">
+            <div class="card-title-white">Fonctionnalités clés</div>
+            <ul class="item-list mt-8">
+              <li>Menu qui change <strong>automatiquement chaque jour</strong></li>
+              <li>Filtres : végétarien, halal, sans gluten, sans porc</li>
+              <li>Suppléments payants (1€) après 6 points</li>
+              <li>Créneau horaire obligatoire (8h – 13h15)</li>
+              <li>QR code de retrait unique par commande</li>
+              <li>Mode nuit + notifications en temps réel</li>
+              <li>Commandes marquées "perdues" si non récupérées</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+       SECTION 02 — ÉTUDE PRÉALABLE
+  ══════════════════════════════════════════ -->
+    <div class="slide slide-section" data-index="6">
+      <span class="section-label">Section 02</span>
+      <h2 class="section-title">Étude préalable</h2>
+      <div class="section-num">02</div>
+    </div>
+
+    <!-- SLIDE — Analyse besoins -->
+    <div class="slide slide-content" data-index="7">
+      <div class="slide-header">
+        <div class="slide-icon">🔍</div>
+        <h2 class="slide-title">Analyse des besoins</h2>
+      </div>
+      <div class="slide-body grid-2">
+        <div class="flex-col" style="gap:12px;">
+          <div class="card">
+            <div class="card-title">Besoins fonctionnels</div>
+            <ul class="item-list mt-8">
+              <li>Système d'authentification avec rôles</li>
+              <li>Affichage dynamique du menu du jour</li>
+              <li>Composition de repas (6 pts max)</li>
+              <li>Paiement et gestion du solde Izly</li>
+              <li>Suivi des commandes avec statuts</li>
+              <li>Forum, FAQ, Réclamations, Avis</li>
+              <li>Back-office complet pour l'admin</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title">Besoins non-fonctionnels</div>
+            <ul class="item-list mt-8">
+              <li>Interface <strong>responsive</strong> (mobile/desktop)</li>
+              <li>Sécurité : CAPTCHA, validation e-mail, sessions</li>
+              <li>Performance : requêtes SQL optimisées</li>
+              <li>Accessibilité : mode nuit, contrastes</li>
+              <li>Code maintenable et structuré (MVC)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="flex-col" style="gap:12px;">
+          <div class="card card-red">
+            <div class="card-title">Cas d'usage principaux</div>
+            <ul class="item-list mt-8">
+              <li><strong>UC1</strong> — L'étudiant se connecte et compose son repas</li>
+              <li><strong>UC2</strong> — Il paie via Izly et choisit un créneau</li>
+              <li><strong>UC3</strong> — Il récupère son repas en montrant le QR code</li>
+              <li><strong>UC4</strong> — L'admin met à jour le statut des commandes</li>
+              <li><strong>UC5</strong> — L'étudiant laisse un avis ou une réclamation</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title">Contraintes identifiées</div>
+            <ul class="item-list mt-8">
+              <li>Gestion des horaires (8h – 13h15)</li>
+              <li>Créneaux passés désactivés automatiquement</li>
+              <li>Commandes perdues si non récupérées</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+       SECTION 03 — CONCEPTION
+  ══════════════════════════════════════════ -->
+    <div class="slide slide-section" data-index="8">
+      <span class="section-label">Section 03</span>
+      <h2 class="section-title">Conception</h2>
+      <div class="section-num">03</div>
+    </div>
+
+    <!-- SLIDE — Architecture MVC -->
+    <div class="slide slide-content" data-index="9">
+      <div class="slide-header">
+        <div class="slide-icon">🏗️</div>
+        <h2 class="slide-title">Architecture — Modèle MVC</h2>
+      </div>
+      <div class="slide-body flex-col" style="gap:20px;">
+        <div class="mvc-flow">
+          <div class="mvc-box mvc-m">
+            <div class="mvc-letter">M</div>
+            <div class="mvc-word">Model</div>
+            <div class="mvc-desc">Accès aux données<br>MySQL via PDO<br>User · Menu · Commande<br>Avis · Forum · FAQ
+            </div>
+          </div>
+          <div class="mvc-arrow">⇄</div>
+          <div class="mvc-box mvc-c">
+            <div class="mvc-letter">C</div>
+            <div class="mvc-word">Controller</div>
+            <div class="mvc-desc">Logique métier<br>Traitement des requêtes<br>Validation · Sécurité<br>Redirection
+            </div>
+          </div>
+          <div class="mvc-arrow">→</div>
+          <div class="mvc-box mvc-v">
+            <div class="mvc-letter">V</div>
+            <div class="mvc-word">View</div>
+            <div class="mvc-desc">Affichage PHP/HTML<br>Templates partagés<br>Header · Footer<br>Layouts Admin/Student
+            </div>
+          </div>
+        </div>
+        <div class="grid-2" style="gap:14px;">
+          <div class="card">
+            <div class="card-title">Structure des dossiers</div>
+            <ul class="item-list mt-8 text-sm">
+              <li><strong>app/controllers/</strong> — Logique de chaque page</li>
+              <li><strong>app/models/</strong> — Requêtes SQL</li>
+              <li><strong>app/views/</strong> — Templates PHP/HTML</li>
+              <li><strong>app/services/</strong> — MailService (PHPMailer)</li>
+              <li><strong>public/</strong> — CSS, JS, images</li>
+              <li><strong>config/</strong> — Connexion base de données</li>
+              <li><strong>index.php</strong> — Routeur central unique</li>
+            </ul>
+          </div>
+          <div class="card card-red">
+            <div class="card-title">Routeur central (index.php)</div>
+            <ul class="item-list mt-8 text-sm">
+              <li>Toutes les requêtes passent par <strong>index.php</strong></li>
+              <li>Paramètre <strong>?page=</strong> détermine le controller</li>
+              <li>Middleware de sécurité : rôle étudiant vs admin</li>
+              <li>Pages publiques vs pages privées</li>
+              <li>Redirection automatique selon le rôle</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE — Structure des données -->
+    <div class="slide slide-content" data-index="10">
+      <div class="slide-header">
+        <div class="slide-icon">🗄️</div>
+        <h2 class="slide-title">Structure des données — Base MySQL</h2>
+      </div>
+      <div class="slide-body grid-2" style="gap:16px;">
+        <div class="db-table">
+          <div class="db-row">
+            <span class="db-name">👤 users</span>
+            <span class="db-cols">id · email · password · role · nom · prenom · boursier · izly_balance</span>
+            <span class="db-badge tag-blue">Auth</span>
+          </div>
+          <div class="db-row">
+            <span class="db-name">🗓️ menus</span>
+            <span class="db-cols">id · jour · label · actif</span>
+            <span class="db-badge tag-green">Menu</span>
+          </div>
+          <div class="db-row">
+            <span class="db-name">🍽️ plats</span>
+            <span class="db-cols">id · menu_id · categorie · nom · points · prix_supp · stock · vegetarien · halal
+              ···</span>
+            <span class="db-badge tag-green">Menu</span>
+          </div>
+          <div class="db-row">
+            <span class="db-name">📦 commandes</span>
+            <span class="db-cols">id · user_id · menu_id · total_pts · total_prix · creneau · statut ·
+              alert_student</span>
+            <span class="db-badge tag-red">Commandes</span>
+          </div>
+          <div class="db-row">
+            <span class="db-name">🔗 commande_plats</span>
+            <span class="db-cols">id · commande_id · plat_id</span>
+            <span class="db-badge tag-red">Commandes</span>
+          </div>
+          <div class="db-row">
+            <span class="db-name">📋 menu_templates</span>
+            <span class="db-cols">id · jour_semaine · categorie · nom · points · stock_defaut ···</span>
+            <span class="db-badge tag-green">Menu</span>
+          </div>
+        </div>
+        <div class="db-table">
+          <div class="db-row">
+            <span class="db-name">💬 forum_comments</span>
+            <span class="db-cols">id · user_id · content · parent_id · signale · created_at</span>
+            <span class="db-badge tag-gold">Forum</span>
+          </div>
+          <div class="db-row">
+            <span class="db-name">👍 forum_reactions</span>
+            <span class="db-cols">id · comment_id · user_id · type</span>
+            <span class="db-badge tag-gold">Forum</span>
+          </div>
+          <div class="db-row">
+            <span class="db-name">❓ faq</span>
+            <span class="db-cols">id · question · reponse · categorie · ordre · created_at</span>
+            <span class="db-badge tag-gold">FAQ</span>
+          </div>
+          <div class="db-row">
+            <span class="db-name">📝 reclamations</span>
+            <span class="db-cols">id · nom · type · message · statut · created_at</span>
+            <span class="db-badge tag-blue">Réclamation</span>
+          </div>
+          <div class="db-row">
+            <span class="db-name">⭐ avis</span>
+            <span class="db-cols">id · user_id · titre · description · note · created_at</span>
+            <span class="db-badge"
+              style="background:rgba(245,158,11,0.15);border-color:rgba(245,158,11,0.3);color:#fbbf24;">Avis</span>
+          </div>
+          <div style="padding:10px 14px; font-size:12px; color:var(--muted); font-style:italic;">
+            11 tables · Relations via clés étrangères · Cascade on delete
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE — Diagramme de Classe -->
+    <div class="slide slide-content" data-index="11">
+      <div class="slide-header">
+        <div class="slide-icon">📊</div>
+        <h2 class="slide-title">Conception — Diagramme de Classe</h2>
+      </div>
+      <div class="slide-body flex-col" style="justify-content: center; align-items: center; width: 100%;">
+        <img src="diagramme_de_classe.png" alt="Diagramme de Classe" class="diagram-img">
+      </div>
+    </div>
+
+    <!-- SLIDE — Diagramme d'État -->
+    <div class="slide slide-content" data-index="12">
+      <div class="slide-header">
+        <div class="slide-icon">🔄</div>
+        <h2 class="slide-title">Conception — Diagramme d'État (Commande)</h2>
+      </div>
+      <div class="slide-body flex-col" style="justify-content: center; align-items: center; width: 100%;">
+        <img src="diagramme_de_etat.png" alt="Diagramme d'État" class="diagram-img">
+      </div>
+    </div>
+
+    <!-- SLIDE — Diagramme de Séquence -->
+    <div class="slide slide-content" data-index="13">
+      <div class="slide-header">
+        <div class="slide-icon">⏱️</div>
+        <h2 class="slide-title">Conception — Diagramme de Séquence</h2>
+      </div>
+      <div class="slide-body flex-col" style="justify-content: center; align-items: center; width: 100%;">
+        <img src="diagramme_de_sequence.png" alt="Diagramme de Séquence" class="diagram-img">
+      </div>
+    </div>
+
+    <!-- SLIDE — Technologies -->
+    <div class="slide slide-content" data-index="14">
+      <div class="slide-header">
+        <div class="slide-icon">⚙️</div>
+        <h2 class="slide-title">Technologies utilisées</h2>
+      </div>
+      <div class="slide-body grid-3">
+        <div class="card">
+          <div class="card-title">Back-end</div>
+          <ul class="item-list mt-8">
+            <li><strong>PHP 8</strong> — Logique serveur, MVC</li>
+            <li><strong>MySQL</strong> — Base de données relationnelle</li>
+            <li><strong>PDO</strong> — Accès sécurisé à la BDD</li>
+            <li><strong>PHPMailer</strong> — Envoi d'e-mails (confirmation)</li>
+            <li><strong>Sessions PHP</strong> — Gestion de l'authentification</li>
+          </ul>
+          <div class="tech-row">
+            <img src="php8.png" alt="PHP 8" class="tech-logo">
+            <img src="mysql.png" alt="MySQL" class="tech-logo">
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Front-end</div>
+          <ul class="item-list mt-8">
+            <li><strong>HTML5 / CSS3</strong> — Structure et design</li>
+            <li><strong>JavaScript</strong> — Interactivité (panier, horloge…)</li>
+            <li><strong>CSS Variables</strong> — Thème clair / nuit</li>
+          </ul>
+          <div class="tech-row">
+            <img src="html5.jpg" alt="HTML5" class="tech-logo">
+            <img src="css3.jpg" alt="CSS3" class="tech-logo">
+            <img src="js.jpg" alt="JS" class="tech-logo">
+          </div>
+        </div>
+        <div class="card card-red">
+          <div class="card-title">Outils & Méthode</div>
+          <ul class="item-list mt-8">
+            <li><strong>XAMPP</strong> — Environnement local (Apache + MySQL)</li>
+            <li><strong>phpMyAdmin</strong> — Gestion de la base de données</li>
+            <li><strong>Git / GitHub</strong> — Contrôle de version</li>
+            <li><strong>VS Code</strong> — Éditeur de code</li>
+            <li><strong>MVC Pattern</strong> — Architecture logicielle</li>
+          </ul>
+          <div class="tech-row">
+            <img src="xampp.png" alt="XAMPP" class="tech-logo">
+            <img src="git.jpg" alt="Git" class="tech-logo">
+            <img src="vs.png" alt="VS Code" class="tech-logo">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+       SECTION 04 — RÉALISATION
+  ══════════════════════════════════════════ -->
+    <div class="slide slide-section" data-index="15">
+      <span class="section-label">Section 04</span>
+      <h2 class="section-title">Réalisation</h2>
+      <div class="section-num">04</div>
+    </div>
+
+    <!-- SLIDE — Répartition des tâches -->
+    <div class="slide slide-content" data-index="16">
+      <div class="slide-header">
+        <div class="slide-icon">👥</div>
+        <h2 class="slide-title">Répartition des tâches — Équipe de 5</h2>
+      </div>
+      <div class="slide-body" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+        <div class="person-card">
+          <div class="person-header">
+            <div class="avatar av-red">H</div>
+            <div>
+              <div class="person-name">Habib</div>
+              <div class="person-role">Menu · Commandes · Paiement · Mon compte</div>
+            </div>
+          </div>
+          <div class="tags-row">
+            <span class="tag-red tag text-xs">Menu du jour</span>
+            <span class="tag-red tag text-xs">Commandes</span>
+            <span class="tag-red tag text-xs">Izly</span>
+            <span class="tag-red tag text-xs">Mode nuit</span>
+            <span class="tag-red tag text-xs">Notif 🔔</span>
+          </div>
+        </div>
+        <div class="person-card">
+          <div class="person-header">
+            <div class="avatar av-blue">R</div>
+            <div>
+              <div class="person-name">Rayen</div>
+              <div class="person-role">Forum · FAQ</div>
+            </div>
+          </div>
+          <div class="tags-row">
+            <span class="tag-blue tag text-xs">Forum</span>
+            <span class="tag-blue tag text-xs">Réponses</span>
+            <span class="tag-blue tag text-xs">Réactions</span>
+            <span class="tag-blue tag text-xs">FAQ</span>
+            <span class="tag-blue tag text-xs">Admin Forum</span>
+          </div>
+        </div>
+        <div class="person-card">
+          <div class="person-header">
+            <div class="avatar av-green">Y</div>
+            <div>
+              <div class="person-name">Yassine</div>
+              <div class="person-role">Auth · Gestion utilisateurs</div>
+            </div>
+          </div>
+          <div class="tags-row">
+            <span class="tag-green tag text-xs">Login / Register</span>
+            <span class="tag-green tag text-xs">CAPTCHA</span>
+            <span class="tag-green tag text-xs">Validation mail</span>
+            <span class="tag-green tag text-xs">Admin Users</span>
+          </div>
+        </div>
+        <div class="person-card">
+          <div class="person-header">
+            <div class="avatar av-gold" style="font-size:13px;">S&amp;M</div>
+            <div>
+              <div class="person-name">Steve &amp; Marc</div>
+              <div class="person-role">Réclamations &amp; Avis (Front &amp; Back)</div>
+            </div>
+          </div>
+          <div class="tags-row">
+            <span class="tag-gold tag text-xs">Steve : Front-end (Avis & Réclamations)</span>
+            <span class="tag-gold tag text-xs">Marc : Back-end (Avis & Réclamations)</span>
+            <span class="tag-gold tag text-xs">Formulaire & Étoiles</span>
+            <span class="tag-gold tag text-xs">Admin & Modération</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE — Habib (1/2) : Menu & Commandes -->
+    <div class="slide slide-content" data-index="17">
+      <div class="slide-header">
+        <div class="slide-icon" style="background:rgba(227,6,19,0.2)">H</div>
+        <h2 class="slide-title">Habib — Menu du jour & Commandes</h2>
+      </div>
+      <div class="slide-body grid-2">
+        <div class="flex-col" style="gap:10px;">
+          <div class="card card-red">
+            <div class="card-title">🍽️ Menu du jour (Front)</div>
+            <ul class="item-list mt-8 text-sm">
+              <li>Affichage dynamique depuis MySQL par <strong>date du jour</strong></li>
+              <li>Création automatique si absent (menus templates par jour)</li>
+              <li>Filtres : végétarien, halal, sans porc, sans gluten</li>
+              <li>Recherche par nom de plat</li>
+              <li>Indicateur de stock en temps réel (disponible / épuisé)</li>
+              <li>Calories et allergènes sur chaque plat</li>
+              <li><strong>Pagination</strong> (6 plats par page)</li>
+              <li>Message spécifique si <strong>weekend</strong></li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title">📦 Commandes (Front)</div>
+            <ul class="item-list mt-8 text-sm">
+              <li>Panier dynamique JS (plats + suppléments payants 1€)</li>
+              <li>Barre de points (max 6) avec couleur progressive</li>
+              <li>Créneau horaire <strong>obligatoire</strong></li>
+              <li>Créneaux passés automatiquement désactivés</li>
+              <li>Bouton payer bloqué si restaurant <strong>fermé</strong> (8h–13h15)</li>
+              <li>Popup confirmation + popup succès</li>
+              <li>Suivi commandes : en cours + historique <strong>dépliable</strong></li>
+            </ul>
+          </div>
+        </div>
+        <div class="flex-col" style="gap:10px;">
+          <div class="card">
+            <div class="card-title">🗓️ Gestion Menu (Back-office)</div>
+            <ul class="item-list mt-8 text-sm">
+              <li>Ajouter / modifier / supprimer des plats</li>
+              <li>Gérer stocks, points, suppléments payants</li>
+              <li>Menus prédéfinis par jour de semaine</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title">📦 Gestion Commandes (Back-office)</div>
+            <ul class="item-list mt-8 text-sm">
+              <li>Tableau de toutes les commandes avec filtres</li>
+              <li>Mise à jour du statut : en attente → validée → prête</li>
+              <li>Commandes marquées <strong>perdues</strong> si créneau dépassé</li>
+              <li>Export PDF des commandes</li>
+              <li>Statistiques avec tri et recherche</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE — Habib (2/2) : Paiement, Mon compte, Avis -->
+    <div class="slide slide-content" data-index="18">
+      <div class="slide-header">
+        <div class="slide-icon" style="background:rgba(227,6,19,0.2)">H</div>
+        <h2 class="slide-title">Habib — Paiement · Mon compte · UI</h2>
+      </div>
+      <div class="slide-body grid-2">
+        <div class="flex-col" style="gap:10px;">
+          <div class="card card-red">
+            <div class="card-title">💳 Paiement Izly</div>
+            <ul class="item-list mt-8 text-sm">
+              <li>Solde Izly affiché dans la navbar en temps réel</li>
+              <li>Déduction automatique après paiement</li>
+              <li>Bouton bloqué si <strong>solde insuffisant</strong></li>
+              <li>Bouton "Actualiser mon solde" (synchro simulée Izly)</li>
+              <li>Remboursement automatique si annulation</li>
+              <li>Tarif boursier (1€) vs tarif normal (3,30€)</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title">👤 Mon compte</div>
+            <ul class="item-list mt-8 text-sm">
+              <li>Modification profil (nom, prénom, email)</li>
+              <li>Solde Izly avec barre visuelle</li>
+              <li>Statistiques personnelles (repas, dépenses, plat favori)</li>
+              <li>Accès rapides à toutes les pages</li>
+            </ul>
+          </div>
+        </div>
+        <div class="flex-col" style="gap:10px;">
+          <div class="card card-red">
+            <div class="card-title">🌙 UI & Fonctionnalités globales</div>
+            <ul class="item-list mt-8 text-sm">
+              <li><strong>Mode nuit</strong> — bascule thème clair/sombre</li>
+              <li><strong>Cloche 🔔</strong> — notifications temps réel (polling 15s)</li>
+              <li>Dashboard admin avec KPIs et répartition créneaux</li>
+              <li>Horloge du restaurant en temps réel</li>
+              <li>Toasts de confirmation après actions</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE — Rayen : Forum & FAQ -->
+    <div class="slide slide-content" data-index="19">
+      <div class="slide-header">
+        <div class="slide-icon" style="background:rgba(59,130,246,0.2)">R</div>
+        <h2 class="slide-title">Rayen — Forum & FAQ</h2>
+      </div>
+      <div class="slide-body grid-2">
+        <div class="flex-col" style="gap:12px;">
+          <div class="card" style="border-color:rgba(59,130,246,0.3);">
+            <div class="card-title" style="color:#93c5fd;">💬 Forum (Front)</div>
+            <ul class="item-list mt-8 text-sm">
+              <li>Publication de messages par les étudiants</li>
+              <li>Option de <strong>publier anonymement</strong></li>
+              <li>Tri des messages : <strong>plus récents / plus anciens</strong></li>
+              <li>Système de <strong>réponses imbriquées</strong></li>
+              <li>Réactions (👍/👎) sur chaque message</li>
+              <li>Affichage nom + date de publication</li>
+            </ul>
+          </div>
+          <div class="card" style="border-color:rgba(59,130,246,0.3);">
+            <div class="card-title" style="color:#93c5fd;">❓ FAQ (Front)</div>
+            <ul class="item-list mt-8 text-sm">
+              <li>Questions fréquentes par catégorie</li>
+              <li>Accordéon dépliable (ouvre/ferme)</li>
+              <li>Recherche dans les questions</li>
+
+            </ul>
+          </div>
+        </div>
+        <div class="flex-col" style="gap:12px;">
+          <div class="card card-red">
+            <div class="card-title">⚙️ Admin Forum</div>
+            <ul class="item-list mt-8 text-sm">
+              <li>Recherche avancée (nom, prénom ou email)</li>
+              <li>Tri par date et par <strong>statut</strong> (signalé / non signalé)</li>
+              <li>Voir tous les messages signalés</li>
+              <li>Supprimer ou verrouiller un message</li>
+              <li>Signalement de messages inappropriés</li>
+              <li>Gestion des signalements</li>
+            </ul>
+          </div>
+          <div class="card card-red">
+            <div class="card-title">⚙️ Admin FAQ</div>
+            <ul class="item-list mt-8 text-sm">
+              <li>Ajouter / modifier / supprimer des questions</li>
+              <li>Définir l'ordre d'affichage</li>
+
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE — Yassine : Auth & Users -->
+    <div class="slide slide-content" data-index="20">
+      <div class="slide-header">
+        <div class="slide-icon" style="background:rgba(22,163,74,0.2)">Y</div>
+        <h2 class="slide-title">Yassine — Authentification & Utilisateurs</h2>
+      </div>
+      <div class="slide-body grid-2">
+        <div class="flex-col" style="gap:12px;">
+          <div class="card" style="border-color:rgba(22,163,74,0.3);">
+            <div class="card-title" style="color:#4ade80;">🔐 Authentification (Front)</div>
+            <ul class="item-list mt-8 text-sm">
+              <li>Page de connexion avec sélecteur de rôle (étudiant / admin)</li>
+              <li>Page d'inscription (register)</li>
+              <li>Validation des champs côté serveur</li>
+              <li><strong>CAPTCHA</strong> — Protection anti-bot sur le formulaire</li>
+              <li><strong>Validation par mail</strong> — Confirmation e-mail à l'inscription</li>
+              <li>Mot de passe oublié avec lien de réinitialisation</li>
+            </ul>
+          </div>
+          <div class="card" style="border-color:rgba(22,163,74,0.3);">
+            <div class="card-title" style="color:#4ade80;">📧 Service Mail (PHPMailer)</div>
+            <ul class="item-list mt-8 text-sm">
+              <li>Envoi automatique à l'inscription</li>
+              <li>Lien de confirmation unique (token)</li>
+              <li>E-mail de réinitialisation mot de passe</li>
+              <li>Logs des envois dans <strong>logs/emails.log</strong></li>
+            </ul>
+          </div>
+        </div>
+        <div class="flex-col" style="gap:12px;">
+          <div class="card card-red">
+            <div class="card-title">⚙️ Gestion Utilisateurs (Admin)</div>
+            <ul class="item-list mt-8 text-sm">
+              <li>Liste de tous les étudiants inscrits</li>
+              <li>Bloquer / débloquer un compte</li>
+              <li>Gérer les rôles (étudiant / admin)</li>
+              <li>Voir le statut de validation e-mail</li>
+              <li><strong>Export PDF</strong> de la liste des utilisateurs</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title">🔒 Sécurité globale</div>
+            <ul class="item-list mt-8 text-sm">
+              <li>Sessions PHP sécurisées</li>
+              <li>Middleware rôles dans le routeur</li>
+              <li>Accès admin bloqué aux étudiants (403)</li>
+              <li>Mots de passe hashés (password_hash)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE — Steve & Marc : Réclamations -->
+    <div class="slide slide-content" data-index="21">
+      <div class="slide-header">
+        <div class="slide-icon" style="background:rgba(245,158,11,0.2)">SM</div>
+        <h2 class="slide-title">Steve & Marc — Réclamations</h2>
+      </div>
+      <div class="slide-body grid-2">
+        <div class="flex-col" style="gap:12px;">
+          <div class="card" style="border-color:rgba(245,158,11,0.3);">
+            <div class="card-title" style="color:#fbbf24;">📝 Réclamations (Front-end — Steve)</div>
+            <ul class="item-list mt-8 text-sm">
+              <li>Formulaire complet : <strong>nom, type, message</strong></li>
+              <li>Deux types : 💡 Suggestion ou 🚨 Problème</li>
+              <li>Sélecteur radio visuel (boutons stylisés)</li>
+              <li>Panneau d'information "Comment ça marche ?"</li>
+              <li>Messages flash : succès / erreur</li>
+              <li>Liste des réclamations récentes visible par l'étudiant</li>
+              <li>Nom pré-rempli depuis le compte connecté</li>
+            </ul>
+          </div>
+        </div>
+        <div class="flex-col" style="gap:12px;">
+          <div class="card card-red">
+            <div class="card-title">⚙️ Gestion Réclamations (Back-end — Marc)</div>
+            <ul class="item-list mt-8 text-sm">
+              <li>Tableau de toutes les réclamations</li>
+              <li>Filtres par <strong>type</strong> (suggestion/problème) et <strong>statut</strong></li>
+              <li>Stats : total / nouvelles / en cours / traitées</li>
+              <li>Changement de statut direct dans le tableau</li>
+              <li>3 statuts : 🔴 Nouvelle · 🟡 En cours · 🟢 Traitée</li>
+              <li>Suppression avec confirmation</li>
+              <li><strong>Pagination</strong> (10 par page)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE — Steve & Marc : Avis -->
+    <div class="slide slide-content" data-index="22">
+      <div class="slide-header">
+        <div class="slide-icon" style="background:rgba(245,158,11,0.2)">SM</div>
+        <h2 class="slide-title">Steve & Marc — Avis</h2>
+      </div>
+      <div class="slide-body grid-2">
+        <div class="flex-col" style="gap:12px;">
+          <div class="card" style="border-color:rgba(245,158,11,0.3);">
+            <div class="card-title" style="color:#fbbf24;">⭐ Avis (Front-end — Steve)</div>
+            <ul class="item-list mt-8 text-sm">
+              <li>Formulaire : titre + description + <strong>étoiles interactives</strong></li>
+              <li>Historique paginé (3 par page) + note moyenne mobile</li>
+              <li>Interface responsive de suppression de ses propres avis</li>
+              <li>Micro-animations lors du dépôt d'un avis</li>
+            </ul>
+          </div>
+        </div>
+        <div class="flex-col" style="gap:12px;">
+          <div class="card card-red">
+            <div class="card-title">⚙️ Gestion Avis (Back-end — Marc)</div>
+            <ul class="item-list mt-8 text-sm">
+              <li>Modèle <strong>Avis</strong> (MySQL) : relations complexes avec users</li>
+              <li>Logique de modération admin : liste globale et distribution</li>
+              <li>Calcul des statistiques de satisfaction par plat</li>
+              <li>API de suppression sécurisée côté serveur</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+       SECTION 05 — BILAN
+  ══════════════════════════════════════════ -->
+    <div class="slide slide-section" data-index="23">
+      <span class="section-label">Section 05</span>
+      <h2 class="section-title">Bilan du projet</h2>
+      <div class="section-num">05</div>
+    </div>
+
+    <!-- SLIDE — Difficultés -->
+    <div class="slide slide-content" data-index="24">
+      <div class="slide-header">
+        <div class="slide-icon">⚡</div>
+        <h2 class="slide-title">Difficultés rencontrées & Solutions apportées</h2>
+      </div>
+      <div class="slide-body grid-2">
+        <div class="flex-col" style="gap:10px;">
+          <div class="card card-red">
+            <div class="card-title">Techniques</div>
+            <ul class="item-list mt-8 text-sm">
+
+
+              <li>Prix suppléments ne se mettait pas à jour → logique totalPrix() corrigée</li>
+              <li>Menu absent le lundi après réimport SQL → système de templates automatiques</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title">Organisation</div>
+            <ul class="item-list mt-8 text-sm">
+              <li>Intégration des parties de chaque membre sans conflits Git</li>
+              <li>Harmonisation du CSS entre les différentes parties du site</li>
+
+              <li>Synchronisation des noms de routes et variables partagées</li>
+            </ul>
+          </div>
+        </div>
+        <div class="flex-col" style="gap:10px;">
+          <div class="card">
+            <div class="card-title">Fonctionnel</div>
+            <ul class="item-list mt-8 text-sm">
+
+              <li>Gestion des créneaux horaires passés en temps réel</li>
+              <li>Commandes "perdues" automatiquement si créneau dépassé</li>
+              <li>Solde Izly en session qui devait rester synchronisé</li>
+            </ul>
+          </div>
+          <div class="card card-red">
+            <div class="card-title">Solutions apportées</div>
+            <ul class="item-list mt-8 text-sm">
+              <li>Tests systématiques après chaque ajout</li>
+              <li>Utilisation de F12 Console pour debug JS</li>
+              <li>Structuration du code en MVC dès le départ</li>
+              <li>Communication régulière en équipe</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE — Méthode de travail -->
+    <div class="slide slide-content" data-index="25">
+      <div class="slide-header">
+        <div class="slide-icon">🤝</div>
+        <h2 class="slide-title">Méthode de travail</h2>
+      </div>
+      <div class="slide-body grid-3">
+        <div class="card">
+          <div class="card-title">Architecture MVC</div>
+          <ul class="item-list mt-8 text-sm">
+            <li>Séparation claire <strong>Model / View / Controller</strong></li>
+            <li>Routeur central unique (index.php)</li>
+            <li>Chaque membre travaille sur ses controllers et vues</li>
+            <li>CSS partagé dans un seul fichier style.css</li>
+            <li>Header/Footer communs à toutes les pages</li>
+          </ul>
+          <img src="cpt_mvc.png" alt="Arborescence MVC" class="project-cap diagram-img">
+        </div>
+        <div class="card card-red">
+          <div class="card-title">Collaboration Git</div>
+          <ul class="item-list mt-8 text-sm">
+            <li>Dépôt GitHub partagé</li>
+            <li>Branche par fonctionnalité</li>
+            <li>Merge et résolution de conflits</li>
+            <li>Intégration des parties : chaque étudiant <strong>front + back</strong> de sa partie</li>
+          </ul>
+          <img src="cpt_git.png" alt="Contributions GitHub" class="project-cap diagram-img">
+        </div>
+        <div class="card">
+          <div class="card-title">Répartition par tâche</div>
+          <ul class="item-list mt-8">
+            <li>Chaque étudiant gère une <strong>fonctionnalité complète</strong></li>
+            <li>Front-end + Back-end pour chaque partie</li>
+            <li>Tests croisés entre membres</li>
+            <li>Revue de code collective</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE — Améliorations futures -->
+    <div class="slide slide-content" data-index="26">
+      <div class="slide-header">
+        <div class="slide-icon">🚀</div>
+        <h2 class="slide-title">Améliorations envisagées</h2>
+      </div>
+      <div class="slide-body grid-3">
+        <div class="card">
+          <div class="card-title">Court terme</div>
+          <ul class="item-list mt-8 text-sm">
+            <li>Intégration API Izly <strong>officielle</strong> pour synchronisation réelle du solde</li>
+            <li>QR code fonctionnel pour le retrait</li>
+            <li>Application mobile (PWA)</li>
+
+          </ul>
+        </div>
+        <div class="card card-red">
+          <div class="card-title">Moyen terme</div>
+          <ul class="item-list mt-8 text-sm">
+            <li>Chatbot IA dans le forum pour réponses automatiques</li>
+            <li>Gestion multi-restaurants CROUS</li>
+
+            <li>Préférences alimentaires sauvegardées</li>
+            <li>Dashboard analytics avancé</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">Long terme</div>
+          <ul class="item-list mt-8 text-sm">
+            <li>Déploiement sur serveur CROUS réel</li>
+            <li>API REST pour intégration avec l'app officielle Izly</li>
+            <li>Prédiction des menus populaires par IA</li>
+            <li>Rapport de gaspillage alimentaire automatisé</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+       SLIDE FINAL — CONCLUSION
+  ══════════════════════════════════════════ -->
+    <div class="slide slide-closing" data-index="27">
+      <div class="cover-deco"></div>
+      <div class="cover-deco2"></div>
+      <h2 class="closing-title">Merci pour votre attention</h2>
+      <div class="divider" style="margin:0 auto;"></div>
+      <p style="color:var(--muted);font-size:1rem;max-width:500px;line-height:1.7;">
+        Plateforme CROUS Versailles — Commande de repas en ligne<br>
+        PHP · MySQL · MVC · JavaScript
+      </p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px;">
+        <span class="tag-red tag">Habib</span>
+        <span class="tag-blue tag">Rayen</span>
+        <span class="tag-green tag">Yassine</span>
+        <span class="tag-gold tag">Steve &amp; Marc</span>
+      </div>
+      <p style="color:var(--muted);font-size:0.95rem;margin-top:20px;">Des questions ? 🙋</p>
+    </div>
+
+  </div><!-- /#deck -->
+
+  <!-- Controls -->
+  <button id="nav-prev">‹</button>
+  <button id="nav-next">›</button>
+  <div id="progress-bar"></div>
+  <div id="slide-counter">1 / 28</div>
+  <div id="keys-hint">
+    <span class="key">←</span> <span class="key">→</span> Naviguer &nbsp;|&nbsp; <span class="key">F</span> Plein écran
+  </div>
+
+  <!-- Fullscreen Modal -->
+  <div id="image-modal">
+    <div id="modal-close">×</div>
+    <img src="" alt="Zoomed Diagram">
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const total = slides.length;
+    let current = 0;
+
+    function goTo(n) {
+      slides[current].classList.remove('active');
+      current = Math.max(0, Math.min(n, total - 1));
+      slides[current].classList.add('active');
+      document.getElementById('slide-counter').textContent = (current + 1) + ' / ' + total;
+      document.getElementById('progress-bar').style.width = ((current + 1) / total * 100) + '%';
+    }
+
+    document.getElementById('nav-prev').addEventListener('click', () => goTo(current - 1));
+    document.getElementById('nav-next').addEventListener('click', () => goTo(current + 1));
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); goTo(current + 1); }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); goTo(current - 1); }
+      if (e.key === 'f' || e.key === 'F') {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+        else document.exitFullscreen();
+      }
+    });
+
+    // Touch swipe
+    let tx = 0;
+    document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; });
+    document.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - tx;
+      if (Math.abs(dx) > 50) goTo(dx < 0 ? current + 1 : current - 1);
+    });
+
+    // Init
+    goTo(0);
+
+    // Modal Image
+    const modal = document.getElementById('image-modal');
+    const modalImg = modal.querySelector('img');
+    const closeBtn = document.getElementById('modal-close');
+
+    document.querySelectorAll('.diagram-img').forEach(img => {
+      img.addEventListener('click', (e) => {
+        modalImg.src = e.target.src;
+        modal.classList.add('active');
+        e.stopPropagation();
+      });
+    });
+
+    const closeModal = () => modal.classList.remove('active');
+    modal.addEventListener('click', closeModal);
+    closeBtn.addEventListener('click', closeModal);
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+  </script>
+</body>
+
+</html>
