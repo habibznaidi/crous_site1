@@ -16,3 +16,9 @@ Lien: http://localhost/crous_mvc_project/index.php?page=reset_password&token=ae3
 [2026-04-08 23:44:44] CONFIRMATION → rayen.hmida.pro@gmail.com | Envoyé: OUI
 Lien: http://localhost/crous_mvc_project/index.php?page=confirm_email&token=521b341cadf850535ba9455741e0bd82b677059e28cca29b507052c6d714e2a3
 
+[2026-04-09 16:54:18] CONFIRMATION → habib.znaidi@gmail.com | Envoyé: OUI
+Lien: http://localhost/crous_mvc_project/index.php?page=confirm_email&token=d823e98eba2b189d56d199d523b9a7484a4eccecbb6c7514b4737c6065156c93
+
+[2026-04-09 16:55:05] RESET MDP → habib.znaidi@gmail.com | Envoyé: OUI
+Lien: http://localhost/crous_mvc_project/index.php?page=reset_password&token=29765223ea268cbff6d7c5945879ad89015657a6a2605525d61659d68c35f62c
+

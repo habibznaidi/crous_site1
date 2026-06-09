@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Rapport de Projet — CROUS Versailles</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  background: #f8f9fa;
+  color: #1a1a2e;
+  line-height: 1.75;
+}
+.page {
+  max-width: 860px;
+  margin: 0 auto;
+  background: white;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.10);
+  padding: 0;
+}
+/* ══ COVER ══════════════════════════════════════════════ */
+.cover {
+  background: white;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 70px;
+  text-align: center;
+  border-bottom: 4px solid #E30613;
+  position: relative;
+}
+.cover-logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+  margin-bottom: 48px;
+}
+.logo-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.logo-isty {
+  height: 90px;
+  width: auto;
+  object-fit: contain;
+  border-radius: 8px;
+}
+.logo-crous {
+  height: 90px;
+  width: auto;
+  object-fit: contain;
+}
+.logo-sep {
+  width: 2px; height: 80px;
+  background: #e5e7eb;
+}
+.cover-label {
+  font-family: Arial, sans-serif;
+  font-size: 12px; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: #E30613; background: #fde8ea;
+  border: 1px solid #fca5a5;
+  padding: 5px 18px; border-radius: 999px;
+  margin-bottom: 28px; display: inline-block;
+}
+.cover-title {
+  font-family: Arial, sans-serif;
+  font-size: 2.4rem; font-weight: 900;
+  color: #1a1a2e; line-height: 1.2;
+  margin-bottom: 10px; letter-spacing: -0.5px;
+}
+.cover-title span { color: #E30613; }
+.cover-sub {
+  font-size: 1.1rem; color: #6b7280;
+  margin-bottom: 42px; font-style: italic;
+}
+.cover-divider {
+  width: 60px; height: 4px;
+  background: #E30613; border-radius: 999px;
+  margin: 28px auto;
+}
+.cover-info-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; width: 100%; max-width: 560px;
+  text-align: left; margin: 0 auto;
+  font-family: Arial, sans-serif; font-size: 14px;
+}
+.cover-info-item {
+  background: #f8f9fa; border-left: 3px solid #E30613;
+  padding: 10px 14px; border-radius: 0 8px 8px 0;
+}
+.cover-info-label { color: #6b7280; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px; font-weight: 700; }
+.cover-info-val   { color: #1a1a2e; font-weight: 600; font-size: 14px; }
+.cover-team-box {
+  background: #fff5f5; border: 1px solid #fca5a5;
+  border-radius: 12px; padding: 18px 24px;
+  margin-top: 32px; width: 100%; max-width: 560px;
+  font-family: Arial, sans-serif; font-size: 13px; text-align: left;
+}
+.cover-team-title { font-weight: 800; color: #E30613; margin-bottom: 10px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
+.cover-team-row { color: #374151; padding: 3px 0; }
+.cover-team-row b { color: #1a1a2e; }
+/* ══ TOC ════════════════════════════════════════════════ */
+.toc-page { padding: 60px 70px; page-break-after: always; }
+.toc-title { font-family: Arial, sans-serif; font-size: 22px; font-weight: 800; margin-bottom: 32px; color: #1a1a2e; border-bottom: 3px solid #E30613; padding-bottom: 10px; }
+.toc-entry { display: flex; justify-content: space-between; align-items: baseline; font-family: Arial, sans-serif; font-size: 14px; color: #374151; padding: 6px 0; border-bottom: 1px dotted #d1d5db; }
+.toc-entry.major { font-weight: 800; color: #1a1a2e; margin-top: 10px; }
+.toc-entry.sub   { padding-left: 20px; color: #6b7280; font-size: 13px; }
+.toc-page-num { color: #E30613; font-weight: 600; }
+/* ══ CONTENT ════════════════════════════════════════════ */
+.content { padding: 60px 70px; }
+/* ══ SECTION HEADERS ════════════════════════════════════ */
+.section-header {
+  background: #E30613; color: white;
+  margin: 0 -70px; padding: 22px 70px;
+  margin-bottom: 36px; page-break-before: always;
+}
+.section-num  { font-family: Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; opacity: 0.7; margin-bottom: 4px; }
+.section-name { font-family: Arial, sans-serif; font-size: 1.6rem; font-weight: 900; }
+h2 { font-family: Arial, sans-serif; font-size: 1.25rem; font-weight: 800; color: #1a1a2e; margin: 32px 0 14px; padding-bottom: 8px; border-bottom: 2px solid #E30613; }
+h3 { font-family: Arial, sans-serif; font-size: 1rem; font-weight: 700; color: #E30613; margin: 22px 0 10px; padding-left: 12px; border-left: 4px solid #E30613; }
+p  { margin-bottom: 14px; color: #374151; font-size: 15px; }
+/* ══ BOXES ══════════════════════════════════════════════ */
+.box { border-radius: 12px; padding: 18px 22px; margin: 20px 0; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.6; }
+.box-info   { background: #eff6ff; border-left: 4px solid #3b82f6; color: #1e40af; }
+.box-red    { background: #fff5f5; border-left: 4px solid #E30613; color: #9f1239; }
+.box-green  { background: #f0fdf4; border-left: 4px solid #16a34a; color: #166534; }
+.box-yellow { background: #fefce8; border-left: 4px solid #eab308; color: #854d0e; }
+.box-title  { font-weight: 800; margin-bottom: 6px; }
+/* ══ CODE ═══════════════════════════════════════════════ */
+pre, code { font-family: 'Courier New', Courier, monospace; font-size: 12.5px; }
+pre { background: #1e1e2e; color: #cdd6f4; padding: 20px 22px; border-radius: 10px; overflow-x: auto; margin: 16px 0; border-left: 4px solid #E30613; line-height: 1.55; page-break-inside: avoid; }
+.code-label { font-family: Arial, sans-serif; font-size: 11px; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; padding: 4px 10px; background: #1e1e2e; color: #a5b4fc; border-radius: 6px 6px 0 0; display: inline-block; }
+/* ══ IMAGES ═════════════════════════════════════════════ */
+.img-block { margin: 24px 0; text-align: center; page-break-inside: avoid; }
+.img-block img { max-width: 100%; border-radius: 10px; border: 1px solid #e5e7eb; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+.img-caption { font-family: Arial, sans-serif; font-size: 12px; color: #6b7280; margin-top: 8px; font-style: italic; }
+.img-caption strong { color: #E30613; font-style: normal; }
+/* ══ TABLES ══════════════════════════════════════════════ */
+table { width: 100%; border-collapse: collapse; margin: 18px 0; font-family: Arial, sans-serif; font-size: 13px; }
+th { background: #1a1a2e; color: white; padding: 11px 14px; text-align: left; font-weight: 700; font-size: 12px; letter-spacing: 0.3px; }
+td { padding: 10px 14px; border-bottom: 1px solid #e5e7eb; color: #374151; vertical-align: top; }
+tr:nth-child(even) td { background: #f9fafb; }
+.td-red { color: #E30613; font-weight: 700; }
+/* ══ LISTS ═══════════════════════════════════════════════ */
+ul, ol { margin: 10px 0 16px 22px; color: #374151; font-size: 15px; }
+li { margin-bottom: 6px; line-height: 1.6; }
+li b { color: #1a1a2e; }
+/* ══ TWO COLS ════════════════════════════════════════════ */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 16px 0; }
+/* ══ PERSON BLOCKS ═══════════════════════════════════════ */
+.person-block { background: #f8f9fa; border: 1px solid #e5e7eb; border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; font-family: Arial, sans-serif; }
+.person-name-tag { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.avatar-sm { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; color: white; }
+.av-red    { background: #E30613; }
+.av-blue   { background: #1d4ed8; }
+.av-green  { background: #16a34a; }
+.av-gold   { background: #f59e0b; }
+.pname { font-weight: 800; font-size: 15px; color: #1a1a2e; }
+.prole { font-size: 12px; color: #6b7280; }
+/* ══ BADGES ══════════════════════════════════════════════ */
+.badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-family: Arial, sans-serif; font-size: 11px; font-weight: 700; }
+.badge-red    { background: #fee2e2; color: #b91c1c; }
+.badge-green  { background: #dcfce7; color: #166534; }
+.badge-blue   { background: #dbeafe; color: #1d4ed8; }
+.badge-yellow { background: #fef3c7; color: #854d0e; }
+/* ══ PROMPT ══════════════════════════════════════════════ */
+.prompt-box { background: #1e1e2e; border-left: 4px solid #a78bfa; border-radius: 10px; padding: 16px 20px; margin: 14px 0; font-family: 'Courier New', monospace; font-size: 12.5px; color: #e2e8f0; line-height: 1.6; white-space: pre-wrap; }
+.prompt-label { font-family: Arial, sans-serif; font-size: 11px; color: #a78bfa; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+/* ══ FOOTER ══════════════════════════════════════════════ */
+.page-footer { border-top: 2px solid #e5e7eb; padding: 12px 70px; display: flex; justify-content: space-between; align-items: center; font-family: Arial, sans-serif; font-size: 11px; color: #9ca3af; margin-top: 40px; }
+/* ══ PAGE NUMBERS ════════════════════════════════════════ */
+.page-num-badge { background: #E30613; color: white; font-family: Arial, sans-serif; font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 999px; letter-spacing: 0.5px; }
+@counter-style page-counter { system: numeric; symbols: '1' '2' '3' '4' '5' '6' '7' '8' '9'; }
+@media print {
+  .page-num-badge::after { content: counter(page); }
+}
+
+.toc-entry a:hover { color: #E30613 !important; text-decoration: underline !important; }
+.toc-entry { cursor: pointer; }
+
+/* ══ BOUTON EXPORT PDF ═══════════════════════════════ */
+#btn-pdf {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 9999;
+  background: #E30613;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 13px 22px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(227,6,19,0.4);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+#btn-pdf:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(227,6,19,0.55); }
+#btn-pdf svg { width: 18px; height: 18px; fill: white; flex-shrink: 0; }
+
+
+/* ══ GROUPES DIAGRAMMES (titre+desc+image solidaires) ═══ */
+.diagram-group {
+  page-break-inside: avoid !important;
+  break-inside: avoid !important;
+  margin-bottom: 24px;
+}
+/* Empêcher une coupure entre un paragraphe et l'image suivante */
+p + .img-block,
+h3 + .img-block { page-break-before: avoid !important; break-before: avoid !important; }
+h2 + p          { page-break-after:  avoid !important; break-after:  avoid !important; }
+
+/* ══ PRINT / PDF ═══════════════════════════════════════ */
+@media print {
+  /* ─ Masquer bouton et badge page */
+  #btn-pdf, #page-num-display { display: none !important; }
+
+  /* ─ Réinitialisation */
+  html, body { background: white !important; margin: 0; padding: 0; font-size: 12px; }
+  .page { box-shadow: none !important; max-width: 100%; margin: 0; }
+
+  /* ─ Marges A4 */
+  @page { size: A4; margin: 14mm 14mm 14mm 14mm; }
+  @page :first { margin: 0; }
+
+  /* ═ PAGE 1 : Couverture ═ */
+  /* Cover hors .page : s'assurer que l'espace est bien géré */
+  .cover {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .cover {
+    page-break-after: always; break-after: page;
+    page-break-inside: avoid; break-inside: avoid;
+    min-height: 0 !important; height: auto !important;
+    padding: 28px 45px !important;
+  }
+  .cover-logos   { margin-bottom: 20px !important; }
+  .logo-isty,
+  .logo-crous    { height: 64px !important; }
+  .cover-title   { font-size: 1.6rem !important; }
+  .cover-sub     { margin-bottom: 16px !important; }
+  .cover-divider { margin: 12px auto !important; }
+  .cover-info-grid { gap: 7px !important; }
+  .cover-info-item { padding: 7px 10px !important; }
+  .cover-team-box  {
+    margin-top: 14px !important; padding: 12px 16px !important;
+    page-break-inside: avoid !important; break-inside: avoid !important;
+  }
+
+  /* ═ PAGE 2 : Table des matières ═ */
+  .toc-page {
+    page-break-after: always; break-after: page;
+    page-break-inside: avoid; break-inside: avoid;
+    padding: 36px 45px !important;
+  }
+
+  /* ═ Début de chaque section sur nouvelle page ═ */
+  .section-header {
+    page-break-before: always; break-before: page;
+    page-break-inside: avoid; break-inside: avoid;
+    margin: 0 !important; padding: 12px 36px !important;
+  }
+
+  /* ═ NE JAMAIS COUPER ═ */
+  .img-block,
+  .box,
+  .person-block,
+  .prompt-box,
+  .two-col,
+  .cover-team-box,
+  .cover-info-grid,
+  figure          { page-break-inside: avoid !important; break-inside: avoid !important; }
+
+  /* Tables complètes */
+  table           { page-break-inside: avoid !important; break-inside: avoid !important; }
+  thead           { display: table-header-group; }
+  tr              { page-break-inside: avoid !important; break-inside: avoid !important; }
+
+  /* Code : jamais coupé */
+  pre             { page-break-inside: avoid !important; break-inside: avoid !important;
+                    overflow: visible !important; white-space: pre-wrap !important; }
+
+  /* Titres : rester avec le contenu suivant */
+  h2, h3          { page-break-after: avoid !important; break-after: avoid !important;
+                    page-break-inside: avoid !important; break-inside: avoid !important; }
+
+  /* Images : hauteur max pour ne pas déborder */
+  img             { max-width: 100% !important; max-height: 50vh !important;
+                    object-fit: contain !important;
+                    page-break-inside: avoid !important; break-inside: avoid !important; }
+
+  /* Liens */
+  a               { color: inherit !important; text-decoration: none !important; }
+
+  /* Contenu */
+  .content        { padding: 16px 36px !important; }
+
+  /* Numérotation native (support Chromium/Edge) */
+  @page {
+    @bottom-right {
+      content: counter(page);
+      font-family: Arial, sans-serif;
+      font-size: 9pt;
+      color: #E30613;
+      font-weight: 700;
+    }
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ BOUTON EXPORT PDF ══ -->
+<button id="btn-pdf" onclick="exportPDF()" title="Exporter en PDF">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 1.5L18.5 9H13V3.5zM12 17.5l-3-3h2V12h2v2.5h2l-3 3z"/>
+  </svg>
+  Exporter PDF
+</button>
+
+<!-- ══ COUVERTURE ══ -->
+<div class="cover">
+  <div class="cover-logos">
+    <div class="logo-box">
+      <img class="logo-isty" src="logo_isty.jpg" alt="Logo ISTY">
+    </div>
+    <div class="logo-sep"></div>
+    <div class="logo-box">
+      <img class="logo-crous" src="logo crous versailles.png" alt="Logo CROUS Versailles">
+    </div>
+  </div>
+  <span class="cover-label">Rapport de Projet · Module Structuration de l'information-Modélisation Orientée-Objet-UML</span>
+  <h1 class="cover-title">Plateforme de Commande de Repas<br><span>CROUS Versailles</span></h1>
+  <p class="cover-sub">Système de commande en ligne pour les étudiants du restaurant universitaire</p>
+  <div class="cover-divider"></div>
+  <div class="cover-info-grid">
+    <div class="cover-info-item"><div class="cover-info-label">Formation</div><div class="cover-info-val">IATC3</div></div>
+    <div class="cover-info-item"><div class="cover-info-label">Établissement</div><div class="cover-info-val">ISTY — Université Paris-Saclay</div></div>
+    <div class="cover-info-item"><div class="cover-info-label">Module</div><div class="cover-info-val">Structuration de l'information-Modélisation Orientée-Objet-UML</div></div>
+    <div class="cover-info-item"><div class="cover-info-label">Année universitaire</div><div class="cover-info-val">2025 — 2026</div></div>
+  </div>
+  <div class="cover-team-box">
+    <div class="cover-team-title">Équipe projet</div>
+    <div class="cover-team-row"><b>Habib</b> — Menu, Commandes, Paiement Izly, Avis, Mon compte</div>
+    <div class="cover-team-row"><b>Rayen</b> — Forum, FAQ</div>
+    <div class="cover-team-row"><b>Yassine</b> — Authentification, Gestion des utilisateurs</div>
+    <div class="cover-team-row"><b>steeve</b> — Réclamations (front-end)</div>
+    <div class="cover-team-row"><b>Marc</b> — Réclamations (back-office admin)</div>
+  </div>
+</div>
+
+<div class="page">
+
+
+<!-- ══ TABLE DES MATIÈRES ══ -->
+<div class="toc-page">
+  <div class="toc-title">Table des matières</div>
+  <div class="toc-entry major"><a href="#section-1" style="color:inherit;text-decoration:none;">1. Introduction et contexte</a><span class="toc-page-num">3</span></div>
+  <div class="toc-entry sub"><a href="#h-1-1" style="color:inherit;text-decoration:none;">1.1 Contexte et motivations</a></div>
+  <div class="toc-entry sub"><a href="#h-1-2" style="color:inherit;text-decoration:none;">1.2 Problème traité</a></div>
+  <div class="toc-entry sub"><a href="#h-1-3" style="color:inherit;text-decoration:none;">1.3 Objectifs du projet</a></div>
+  <div class="toc-entry major"><a href="#section-2" style="color:inherit;text-decoration:none;">2. Présentation fonctionnelle du système</a><span class="toc-page-num">5</span></div>
+  <div class="toc-entry sub"><a href="#h-2-1" style="color:inherit;text-decoration:none;">2.1 Utilisateurs et rôles</a></div>
+  <div class="toc-entry sub"><a href="#h-2-2" style="color:inherit;text-decoration:none;">2.2 Fonctionnalités principales</a></div>
+  <div class="toc-entry sub"><a href="#h-2-3" style="color:inherit;text-decoration:none;">2.3 Cas d'utilisation et scénarios</a></div>
+  <div class="toc-entry major"><a href="#section-3" style="color:inherit;text-decoration:none;">3. Technologies et outils utilisés</a><span class="toc-page-num">8</span></div>
+  <div class="toc-entry sub"><a href="#h-3-1" style="color:inherit;text-decoration:none;">3.1 Front-end</a></div>
+  <div class="toc-entry sub"><a href="#h-3-2" style="color:inherit;text-decoration:none;">3.2 Back-end</a></div>
+  <div class="toc-entry sub"><a href="#h-3-3" style="color:inherit;text-decoration:none;">3.3 Base de données, outils et gestion de version</a></div>
+  <div class="toc-entry major"><a href="#section-4" style="color:inherit;text-decoration:none;">4. Analyse et conception UML</a><span class="toc-page-num">11</span></div>
+  <div class="toc-entry sub"><a href="#h-4-1" style="color:inherit;text-decoration:none;">4.1 Diagramme de cas d'utilisation</a></div>
+  <div class="toc-entry sub"><a href="#h-4-2" style="color:inherit;text-decoration:none;">4.2 Diagramme de classes</a></div>
+  <div class="toc-entry sub"><a href="#h-4-3" style="color:inherit;text-decoration:none;">4.3 Diagramme de séquence</a></div>
+  <div class="toc-entry sub"><a href="#h-4-4" style="color:inherit;text-decoration:none;">4.4 Diagramme d'activité</a></div>
+  <div class="toc-entry sub"><a href="#h-4-5" style="color:inherit;text-decoration:none;">4.5 Diagramme d'états</a></div>
+  <div class="toc-entry major"><a href="#section-5" style="color:inherit;text-decoration:none;">5. Implémentation</a><span class="toc-page-num">16</span></div>
+  <div class="toc-entry sub"><a href="#h-5-1" style="color:inherit;text-decoration:none;">5.1 Architecture générale — MVC</a></div>
+  <div class="toc-entry sub"><a href="#h-5-2" style="color:inherit;text-decoration:none;">5.2 Structure et organisation du code</a></div>
+  <div class="toc-entry sub"><a href="#h-5-3" style="color:inherit;text-decoration:none;">5.3 Extraits de code significatifs</a></div>
+  <div class="toc-entry sub"><a href="#h-5-4" style="color:inherit;text-decoration:none;">5.4 Captures d'écran de l'application</a></div>
+  <div class="toc-entry major"><a href="#section-6" style="color:inherit;text-decoration:none;">6. Gestion de projet</a><span class="toc-page-num">23</span></div>
+  <div class="toc-entry sub"><a href="#h-6-1" style="color:inherit;text-decoration:none;">6.1 Organisation de l'équipe</a></div>
+  <div class="toc-entry sub"><a href="#h-6-2" style="color:inherit;text-decoration:none;">6.2 Répartition des tâches</a></div>
+  <div class="toc-entry sub"><a href="#h-6-3" style="color:inherit;text-decoration:none;">6.3 Difficultés et solutions</a></div>
+  <div class="toc-entry major"><a href="#section-7" style="color:inherit;text-decoration:none;">7. Fiches horaires</a><span class="toc-page-num">26</span></div>
+  <div class="toc-entry major"><a href="#section-8" style="color:inherit;text-decoration:none;">8. Utilisation des outils IA et prompts</a><span class="toc-page-num">28</span></div>
+  <div class="toc-entry major"><a href="#section-9" style="color:inherit;text-decoration:none;">9. Conclusion</a><span class="toc-page-num">29</span></div>
+  <div class="toc-entry major"><a href="#section-10" style="color:inherit;text-decoration:none;">10. Annexes</a><span class="toc-page-num">30</span></div>
+</div>
+
+<div class="content">
+
+<!-- ══ SECTION 1 ══ -->
+<div class="section-header" id="section-1">
+  <div class="section-num">Section 01</div>
+  <div class="section-name">Introduction et contexte</div>
+</div>
+
+<h2 id="h-1-1">1.1 Contexte et motivations</h2>
+<p>Ce projet a été réalisé dans le cadre du module de développement web et UML de la IATC3 de l'ISTY. L'objectif pédagogique était de concevoir et développer une application web complète, en appliquant les méthodologies d'analyse UML, les principes de l'architecture logicielle MVC, et les bonnes pratiques du développement en équipe.</p>
+<p>Le CROUS de Versailles gère plusieurs restaurants universitaires proposant des repas à tarif réduit pour les étudiants : <b>1 € pour les boursiers</b> et <b>3,30 € pour les autres</b>. Le système de paiement repose sur la solution <b>Izly</b>, une carte de paiement numérique dédiée à l'enseignement supérieur.</p>
+<p>L'idée du projet est née d'une observation concrète de la vie étudiante : les longues files d'attente à l'heure du déjeuner, le gaspillage alimentaire dû à une préparation mal calibrée, et l'absence totale d'un système de commande en ligne adapté aux usages numériques actuels des étudiants.</p>
+
+<h2 id="h-1-2">1.2 Problème traité</h2>
+<div class="box box-red">
+  <div class="box-title">Problèmes identifiés au CROUS de Versailles</div>
+  <ul>
+    <li>Les étudiants font la queue 15 à 25 minutes chaque midi sans savoir à l'avance ce qui est disponible.</li>
+    <li>Le personnel de cuisine prépare sans visibilité sur le nombre réel de convives, générant un gaspillage alimentaire important.</li>
+    <li>Il n'existe aucun système de précommande ou de réservation de repas en ligne.</li>
+    <li>La communication entre étudiants et personnel du CROUS (réclamations, suggestions) est inexistante ou informelle.</li>
+    <li>Les étudiants ne peuvent pas connaître les menus à l'avance ni filtrer selon leurs régimes alimentaires (halal, végétarien, sans gluten…).</li>
+  </ul>
+</div>
+
+<h2 id="h-1-3">1.3 Objectifs du projet</h2>
+<p>Le projet vise à répondre à ces problèmes par la création d'une plateforme web avec les objectifs suivants :</p>
+<ul>
+  <li><b>Permettre aux étudiants</b> de consulter le menu du jour et de composer leur repas selon le système de 6 points du CROUS.</li>
+  <li><b>Permettre le paiement en ligne</b> via la simulation du compte Izly de l'étudiant.</li>
+  <li><b>Réduire les files d'attente</b> grâce aux créneaux horaires de retrait choisis à l'avance.</li>
+  <li><b>Réduire le gaspillage alimentaire</b> en permettant au personnel de cuisiner exactement le nombre de repas commandés.</li>
+  <li><b>Offrir un espace de communication</b> entre étudiants et personnel (avis, réclamations, forum, FAQ).</li>
+  <li><b>Fournir un back-office complet</b> pour le personnel du CROUS (gestion des menus, suivi des commandes, statistiques).</li>
+</ul>
+<div class="box box-green">
+  <div class="box-title">Vision du projet</div>
+  Commander son repas CROUS en ligne, payer avec Izly, choisir son créneau de retrait et récupérer son plateau sans attendre — tout depuis son téléphone ou son ordinateur.
+</div>
+
+<!-- ══ SECTION 2 ══ -->
+<div class="section-header" id="section-2">
+  <div class="section-num">Section 02</div>
+  <div class="section-name">Présentation fonctionnelle du système</div>
+</div>
+
+<h2 id="h-2-1">2.1 Utilisateurs et rôles</h2>
+<p>Le système distingue deux types d'utilisateurs, chacun accédant à une interface différente :</p>
+<div class="two-col">
+  <div class="box box-info">
+    <div class="box-title">👨‍🎓 Étudiant</div>
+    Accède à l'interface front-end après connexion. Il peut consulter le menu, commander, payer, suivre ses commandes, laisser des avis et interagir avec la communauté (forum, FAQ, réclamations).
+  </div>
+  <div class="box box-red">
+    <div class="box-title">👨‍💼 Personnel CROUS (Admin)</div>
+    Accède au back-office après connexion. Il gère les menus, suit les commandes en temps réel, modère le forum, traite les réclamations et consulte les statistiques.
+  </div>
+</div>
+
+<h2 id="h-2-2">2.2 Fonctionnalités principales</h2>
+<h3>Interface Étudiant (Front-end)</h3>
+<table>
+  <tr><th>Page</th><th>Description</th></tr>
+  <tr><td><b>Accueil</b></td><td>Présentation du service, accès rapide au menu et aux commandes en cours.</td></tr>
+  <tr><td><b>Menu du jour</b></td><td>Affichage dynamique des plats (entrées, plats, desserts, suppléments). Filtres par régime (végétarien, halal, sans porc, sans gluten). Recherche par nom. Stock et calories visibles. Pagination 6 plats/page.</td></tr>
+  <tr><td><b>Panier</b></td><td>Composition du repas jusqu'à 6 points. Suppléments payants (+1€). Barre de points dynamique. Sélection du créneau horaire (8h–13h15).</td></tr>
+  <tr><td><b>Paiement</b></td><td>Vérification du solde Izly. Déduction automatique après confirmation. Popup de récapitulatif. Message si solde insuffisant.</td></tr>
+  <tr><td><b>Mes commandes</b></td><td>Suivi des commandes (en attente, prête, récupérée). QR code de retrait. Bouton "J'ai récupéré mon repas". Historique dépliable. Annulation avec remboursement.</td></tr>
+  <tr><td><b>Mon compte</b></td><td>Modification du profil. Solde Izly avec synchronisation. Statistiques personnelles (repas, dépenses, plat favori).</td></tr>
+  <tr><td><b>Avis</b></td><td>Notation par étoiles (1–5). Titre et description. Historique paginé (3/page). Note moyenne personnelle.</td></tr>
+  <tr><td><b>Réclamations</b></td><td>Formulaire de suggestion ou de problème. Consultation des réclamations passées et de leur statut.</td></tr>
+  <tr><td><b>Forum</b></td><td>Publication de messages. Réponses imbriquées. Réactions (👍/👎). Signalement de contenu.</td></tr>
+  <tr><td><b>FAQ</b></td><td>Questions fréquentes par catégorie. Accordéon. Recherche.</td></tr>
+</table>
+
+<h3>Interface Admin (Back-office)</h3>
+<table>
+  <tr><th>Page</th><th>Description</th></tr>
+  <tr><td><b>Dashboard</b></td><td>KPIs en temps réel : commandes du jour, CA, commandes en attente, prêtes. Répartition par créneau horaire.</td></tr>
+  <tr><td><b>Gestion menus</b></td><td>Ajouter / modifier / supprimer des plats. Gérer stocks, points, suppléments payants. Menus prédéfinis par jour de semaine.</td></tr>
+  <tr><td><b>Commandes reçues</b></td><td>Tableau avec filtres. Mise à jour des statuts. Export PDF.</td></tr>
+  <tr><td><b>Statistiques</b></td><td>Graphiques CA, plats populaires, tri, recherche.</td></tr>
+  <tr><td><b>Utilisateurs</b></td><td>Liste, blocage, rôles, export PDF.</td></tr>
+  <tr><td><b>Forum</b></td><td>Modération des messages signalés.</td></tr>
+  <tr><td><b>FAQ</b></td><td>CRUD complet des questions/réponses.</td></tr>
+  <tr><td><b>Réclamations</b></td><td>Tableau avec filtres. Changement de statut. Suppression.</td></tr>
+  <tr><td><b>Avis</b></td><td>Liste tous les avis, note globale, distribution par étoile.</td></tr>
+</table>
+
+<h2 id="h-2-3">2.3 Cas d'utilisation et scénarios principaux</h2>
+<h3>Scénario 1 — Commande d'un repas</h3>
+<ol>
+  <li>L'étudiant se connecte avec ses identifiants CROUS (vérification CAPTCHA).</li>
+  <li>Il accède au menu du jour et applique un filtre "halal".</li>
+  <li>Il sélectionne une entrée (2 pts), un plat principal (3 pts) et un dessert (1 pt) = 6 pts.</li>
+  <li>Il ajoute un supplément payant "Fromage" (+1€).</li>
+  <li>Il choisit le créneau 12h00–12h15 et confirme.</li>
+  <li>Paiement via Izly : 3,30€ + 1€ = 4,30€ déduits du solde.</li>
+  <li>Une commande est créée, le stock est décrémenté, un QR code est généré.</li>
+  <li>Au CROUS, il présente le QR code et clique "J'ai récupéré mon repas".</li>
+</ol>
+<h3>Scénario 2 — Gestion admin d'une commande</h3>
+<ol>
+  <li>L'admin se connecte au back-office et consulte le tableau des commandes du jour.</li>
+  <li>Il passe une commande de "En attente" à "Prête au retrait".</li>
+  <li>L'étudiant reçoit une notification et peut récupérer son repas.</li>
+  <li>Si le créneau est dépassé sans récupération, la commande passe à "Perdue" automatiquement.</li>
+</ol>
+
+<!-- ══ SECTION 3 ══ -->
+<div class="section-header" id="section-3">
+  <div class="section-num">Section 03</div>
+  <div class="section-name">Technologies et outils utilisés</div>
+</div>
+
+<h2 id="h-3-1">3.1 Front-end</h2>
+<div class="two-col">
+  <div>
+    <h3>HTML5 / CSS3</h3>
+    <p>Structure sémantique de toutes les pages. Le CSS utilise des <b>variables CSS personnalisées</b> (<code>--primary: #E30613</code>) pour maintenir une charte graphique cohérente aux couleurs officielles du CROUS. Le mode nuit est géré par un attribut <code>data-theme="dark"</code> sur la balise <code>html</code>, activé via <code>localStorage</code>.</p>
+  </div>
+  <div>
+    <h3>JavaScript (Vanilla)</h3>
+    <p>Logique du panier (calcul des points en temps réel, barre de progression), gestion des créneaux horaires (désactivation dynamique des créneaux passés), appels <b>Fetch API</b> (AJAX) vers le back-end PHP, et notifications en temps réel (polling toutes les 15 secondes).</p>
+  </div>
+</div>
+
+<h2 id="h-3-2">3.2 Back-end</h2>
+<h3>PHP 8</h3>
+<p>Tout le back-end est développé en PHP 8 natif, sans framework. L'architecture MVC est implémentée manuellement. Les <b>sessions PHP</b> gèrent l'authentification et les rôles. <b>PDO</b> est utilisé pour toutes les requêtes SQL, avec des requêtes préparées pour prévenir les injections SQL.</p>
+<h3>PHPMailer</h3>
+<p>La bibliothèque PHPMailer est intégrée pour l'envoi d'e-mails via SMTP (Gmail). Elle est utilisée pour la confirmation d'inscription et la réinitialisation du mot de passe, avec des e-mails HTML aux couleurs CROUS.</p>
+
+<h2 id="h-3-3">3.3 Base de données, outils et gestion de version</h2>
+<h3>MySQL / XAMPP</h3>
+<p>La base de données relationnelle MySQL est hébergée localement via XAMPP (stack Apache + MySQL + PHP). Elle contient <b>11 tables</b> reliées par des clés étrangères avec intégrité référentielle.</p>
+<div class="box box-info">
+  <div class="box-title">Tables de la base de données</div>
+  <b>users</b> · <b>menus</b> · <b>plats</b> · <b>commandes</b> · <b>commande_plats</b> · <b>menu_templates</b> · <b>forum_comments</b> · <b>forum_reactions</b> · <b>faq</b> · <b>reclamations</b> · <b>avis</b>
+</div>
+<h3>Git / GitHub</h3>
+<p>La gestion des versions est assurée par Git, avec un dépôt GitHub partagé entre les 5 membres de l'équipe. Chaque membre travaille sur sa propre branche fonctionnelle, puis effectue un merge dans la branche principale après validation.</p>
+<div class="img-block">
+  <img src="cpt_git.png" alt="Capture Git / GitHub">
+  <div class="img-caption"><strong>Figure 1</strong> — Aperçu du dépôt Git partagé entre les membres de l'équipe</div>
+</div>
+<h3>Outils UML</h3>
+<p>Les diagrammes UML ont été réalisés avec draw.io / PlantUML. Les diagrammes produits couvrent : cas d'utilisation, classes, séquence, activité et états.</p>
+<h3>Outils IA</h3>
+<p>Des outils d'intelligence artificielle (Claude) ont été utilisés comme assistants de développement, notamment pour la génération de code PHP complexe, la correction de bugs et la documentation. Les prompts utilisés sont détaillés en Section 8.</p>
+
+<!-- ══ SECTION 4 ══ -->
+<div class="section-header" id="section-4">
+  <div class="section-num">Section 04</div>
+  <div class="section-name">Analyse et conception UML</div>
+</div>
+
+<div class="diagram-group">
+
+<h2 id="h-4-1">4.1 Diagramme de cas d'utilisation</h2>
+<p>Le diagramme de cas d'utilisation présente les interactions entre les deux acteurs principaux — l'<b>Étudiant</b> et l'<b>Administrateur CROUS</b> — et les fonctionnalités accessibles à chacun. Il définit clairement les frontières du système et les responsabilités de chaque rôle.</p>
+<div class="img-block">
+  <img src="diagramme_de_cas_d'utulisation.png" alt="Diagramme de cas d'utilisation">
+  <div class="img-caption"><strong>Figure 2</strong> — Diagramme de cas d'utilisation du système CROUS Versailles</div>
+</div>
+
+</div>
+
+<div class="diagram-group">
+
+<h2 id="h-4-2">4.2 Diagramme de classes</h2>
+<p>Le diagramme de classes modélise la structure statique du système. Dans notre architecture MVC, les classes du diagramme correspondent directement aux <b>Models</b> PHP du projet. Les relations principales : un utilisateur peut passer plusieurs commandes (1-N) ; une commande contient plusieurs plats via la table de liaison <code>commande_plats</code> (N-N) ; un menu contient plusieurs plats (1-N).</p>
+<div class="img-block">
+  <img src="diagramme_de_classe.png" alt="Diagramme de classes">
+  <div class="img-caption"><strong>Figure 3</strong> — Diagramme de classes du système (correspondant aux Models PHP)</div>
+</div>
+
+</div>
+
+<div class="diagram-group">
+
+<h2 id="h-4-3">4.3 Diagramme de séquence</h2>
+<p>Le diagramme de séquence illustre le flux temporel des interactions entre l'étudiant, le navigateur, le serveur PHP et la base de données lors du processus de <b>commande et de paiement d'un repas</b> — le scénario le plus critique du système.</p>
+<div class="img-block">
+  <img src="diagramme_de_sequence.png" alt="Diagramme de séquence">
+  <div class="img-caption"><strong>Figure 4</strong> — Diagramme de séquence : processus de commande et paiement Izly</div>
+</div>
+
+</div>
+
+<div class="diagram-group">
+
+<h2 id="h-4-4">4.4 Diagramme d'activité</h2>
+<p>Le diagramme d'activité modélise le flux complet d'une commande de repas, depuis la connexion jusqu'à la validation finale. Il met en évidence les <b>points de décision</b> (authentification, validation des 6 points, vérification du solde) et les <b>flux parallèles</b> entre l'étudiant et le système back-end, représentés par deux swimlanes.</p>
+<div class="img-block">
+  <img src="diag_act.png" alt="Diagramme d'activité">
+  <div class="img-caption"><strong>Figure 5</strong> — Diagramme d'activité : flux complet de commande de repas (swimlanes Étudiant / Système)</div>
+</div>
+
+</div>
+
+<div class="diagram-group">
+
+<h2 id="h-4-5">4.5 Diagramme d'états</h2>
+<p>Le diagramme d'états modélise le cycle de vie d'une <b>commande</b>. Les 5 états possibles sont : <b>en_attente</b>, <b>validée</b>, <b>prête</b>, <b>récupérée</b>, <b>annulée</b> (avec remboursement automatique), et <b>perdue</b> (créneau dépassé sans récupération).</p>
+<div class="img-block">
+  <img src="diagramme_de_etat.png" alt="Diagramme d'états">
+  <div class="img-caption"><strong>Figure 6</strong> — Diagramme d'états : cycle de vie d'une commande CROUS</div>
+</div>
+
+</div>
+
+<!-- ══ SECTION 5 ══ -->
+<div class="section-header" id="section-5">
+  <div class="section-num">Section 05</div>
+  <div class="section-name">Implémentation</div>
+</div>
+
+<div class="diagram-group">
+
+<h2 id="h-5-1">5.1 Architecture générale — MVC</h2>
+<p>L'application suit rigoureusement le patron de conception <b>MVC (Model–View–Controller)</b>. Ce choix assure une séparation claire des responsabilités, facilite la maintenance et permet à chaque membre de travailler indépendamment sur sa partie.</p>
+<div class="img-block">
+  <img src="cpt_mvc.png" alt="Architecture MVC">
+  <div class="img-caption"><strong>Figure 7</strong> — Architecture MVC appliquée au projet CROUS Versailles</div>
+</div>
+
+</div>
+<div class="two-col">
+  <div class="box box-info">
+    <div class="box-title">Model</div>
+    Classes PHP gérant l'accès à la base de données via PDO. Chaque entité du domaine a son propre Model : User, Menu, Commande, Avis, Reclamation, FAQ, ForumComment.
+  </div>
+  <div class="box box-red">
+    <div class="box-title">Controller</div>
+    Traitement des requêtes HTTP, validation des données, appel aux Models, et déclenchement des Views. Chaque fonctionnalité a son Controller dédié.
+  </div>
+</div>
+<div class="box box-green">
+  <div class="box-title">View</div>
+  Templates PHP/HTML générant le HTML final envoyé au navigateur. Les layouts partagés (header.php, footer.php) assurent la cohérence visuelle. Un routeur central unique (index.php) dispatche vers le bon Controller selon le paramètre <code>?page=</code>.
+</div>
+
+<h2 id="h-5-2">5.2 Structure et organisation du code</h2>
+<div class="code-label">📁 Arborescence du projet</div>
+<pre>crous_mvc_project/
+│
+├── index.php                    ← Routeur central + middleware sécurité
+├── config/
+│   └── database.php             ← Connexion PDO (classe Database)
+│
+├── app/
+│   ├── controllers/             ← 13 controllers (Auth, Menu, Commande...)
+│   ├── models/                  ← 7 models (User, Menu, Commande, Avis...)
+│   ├── views/                   ← Templates PHP par fonctionnalité
+│   │   ├── layouts/             ← header.php + footer.php (communs)
+│   │   ├── auth/                ← login, register, confirm, reset
+│   │   ├── menu/                ← menu du jour
+│   │   ├── commande/            ← suivi commandes
+│   │   ├── avis/, forum/, faq/  ← pages communautaires
+│   │   ├── reclamation/         ← formulaire réclamations
+│   │   ├── mon_compte/          ← profil étudiant
+│   │   └── admin/               ← back-office (home, commandes, plats...)
+│   └── services/
+│       └── MailService.php      ← PHPMailer (confirmation email)
+│
+├── public/
+│   ├── css/style.css            ← Feuille de style unique (1800+ lignes)
+│   └── js/                      ← menu.js, login.js, theme.js
+│
+├── sql/
+│   └── database.sql             ← Script de création + données de démo
+│
+└── logs/                        ← Logs PHPMailer</pre>
+
+<h2 id="h-5-3">5.3 Extraits de code significatifs</h2>
+
+<h3>Extrait 1 — Routeur central avec middleware de sécurité (index.php)</h3>
+<p>Le routeur central gère toutes les requêtes de l'application. Il implémente un middleware de contrôle d'accès qui vérifie le rôle avant de dispatcher vers le bon Controller, garantissant qu'un étudiant ne peut jamais accéder aux pages d'administration.</p>
+<div class="code-label">📄 index.php — Routeur + Middleware</div>
+<pre>&lt;?php
+session_start();
+require_once 'config/database.php';
+// Récupération de la page demandée
+$page = $_GET['page'] ?? 'home';
+$action = $_GET['action'] ?? 'index';
+// Middleware de contrôle d'accès par rôle
+$admin_pages = ['admin', 'admin_commandes', 'admin_plats', 'admin_users',
+                'admin_forum', 'admin_faq', 'admin_reclamations', 'admin_avis'];
+$student_pages = ['menu', 'commande', 'avis', 'reclamation',
+                  'forum', 'faq', 'mon_compte'];
+if (in_array($page, $admin_pages)) {
+    if (!isset($_SESSION['user']) || $_SESSION['user']['role'] !== 'admin') {
+        header('Location: ?page=auth&action=login');
+        exit;
+    }
+} elseif (in_array($page, $student_pages)) {
+    if (!isset($_SESSION['user'])) {
+        header('Location: ?page=auth&action=login');
+        exit;
+    }}
+// Dispatch vers le bon Controller
+switch ($page) {
+    case 'home':         require 'app/controllers/HomeController.php'; break;
+    case 'auth':         require 'app/controllers/AuthController.php'; break;
+    case 'menu':         require 'app/controllers/MenuController.php'; break;
+    case 'commande':     require 'app/controllers/CommandeController.php'; break;
+    case 'avis':         require 'app/controllers/AvisController.php'; break;
+    case 'reclamation':  require 'app/controllers/ReclamationController.php'; break;
+    case 'forum':        require 'app/controllers/ForumController.php'; break;
+    case 'faq':          require 'app/controllers/FAQController.php'; break;
+    case 'mon_compte':   require 'app/controllers/MonCompteController.php'; break;
+    case 'admin':        require 'app/controllers/AdminController.php'; break;
+    default:             http_response_code(404); echo "Page introuvable.";
+}</pre>
+<h3>Extrait 2 — Connexion sécurisée à la base de données (config/database.php)</h3>
+<p>La connexion à MySQL est encapsulée dans une classe <code>Database</code> avec pattern Singleton. L'utilisation de PDO avec <code>ERRMODE_EXCEPTION</code> garantit que toutes les erreurs SQL sont capturées proprement.</p>
+<div class="code-label">📄 config/database.php</div>
+<pre>&lt;?php
+class Database {
+    private static ?PDO $instance = null;
+
+    private function __construct() {}
+
+    public static function getConnection(): PDO {
+        if (self::$instance === null) {
+            $host   = 'localhost';
+            $dbname = 'crous_db';
+            $user   = 'root';
+            $pass   = '';
+            $dsn    = "mysql:host=$host;dbname=$dbname;charset=utf8mb4";
+
+            self::$instance = new PDO($dsn, $user, $pass, [
+                PDO::ATTR_ERRMODE            =&gt; PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE =&gt; PDO::FETCH_ASSOC,
+                PDO::ATTR_EMULATE_PREPARES   =&gt; false,
+            ]);
+        }
+        return self::$instance;
+    }
+}</pre>
+
+<h3>Extrait 3 — Authentification avec CAPTCHA (AuthController.php)</h3>
+
+<div class="code-label">📄 app/controllers/AuthController.php — méthode login()</div>
+<pre>&lt;?php
+require_once 'config/database.php';
+$pdo = Database::getConnection();
+
+if ($action === 'login') {
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $email    = trim($_POST['email'] ?? '');
+        $password = $_POST['password'] ?? '';
+        $role     = $_POST['role'] ?? 'etudiant';
+
+        // Vérification CAPTCHA arithmétique
+        $captcha_ok = isset($_SESSION['captcha_result'])
+            &amp;&amp; isset($_POST['captcha'])
+            &amp;&amp; (int)$_POST['captcha'] === (int)$_SESSION['captcha_result'];
+
+        if (!$captcha_ok) {
+            $_SESSION['error'] = "CAPTCHA incorrect. Veuillez réessayer.";
+            header("Location: ?page=auth&amp;action=login");
+            exit;
+        }
+
+        // Vérification des identifiants via PDO
+        $stmt = $pdo-&gt;prepare("SELECT * FROM users WHERE email = ? AND role = ?");
+        $stmt-&gt;execute([$email, $role]);
+        $user = $stmt-&gt;fetch();
+
+        if ($user &amp;&amp; password_verify($password, $user['password'])) {
+            if (!$user['email_confirme']) {
+                $_SESSION['error'] = "Veuillez confirmer votre adresse e-mail.";
+                header("Location: ?page=auth&amp;action=login");
+                exit;
+            }
+            $_SESSION['user'] = $user;
+            header("Location: ?page=home");
+        } else {
+            $_SESSION['error'] = "Identifiants incorrects ou rôle non autorisé.";
+            header("Location: ?page=auth&amp;action=login");
+        }
+        exit;
+    }
+    require 'app/views/auth/login.php';
+}</pre>
+
+<h3>Extrait 4 — Création de commande avec transaction SQL atomique (Commande.php)</h3>
+<p>La création d'une commande utilise une <b>transaction SQL atomique</b> : si l'une des étapes échoue (insertion commande, liaison plats, décrément stocks, déduction Izly), toute l'opération est annulée via <code>rollBack()</code>.</p>
+<div class="code-label">📄 app/models/Commande.php — méthode createCommande()</div>
+<pre>&lt;?php
+public function createCommande(int $userId, int $menuId, array $platIds,
+                               string $creneau, float $totalPrix, int $totalPts): int|false
+{
+    $pdo = Database::getConnection();
+    try {
+        $pdo-&gt;beginTransaction();
+        // 1. Insérer la commande
+        $stmt = $pdo-&gt;prepare("INSERT INTO commandes
+            (user_id, menu_id, total_pts, total_prix, creneau, statut)
+            VALUES (?, ?, ?, ?, ?, 'en_attente')");
+        $stmt-&gt;execute([$userId, $menuId, $totalPts, $totalPrix, $creneau]);
+        $commandeId = (int)$pdo-&gt;lastInsertId();
+        // 2. Lier les plats à la commande
+        $stmt2 = $pdo-&gt;prepare("INSERT INTO commande_plats (commande_id, plat_id) VALUES (?, ?)");
+        foreach ($platIds as $platId) {
+            $stmt2-&gt;execute([$commandeId, $platId]);}
+        // 3. Décrémenter le stock de chaque plat
+        $stmt3 = $pdo-&gt;prepare("UPDATE plats SET stock = stock - 1 WHERE id = ? AND stock &gt; 0");
+        foreach ($platIds as $platId) {
+            $stmt3-&gt;execute([$platId]);}
+        // 4. Déduire du solde Izly de l'étudiant
+        $stmt4 = $pdo-&gt;prepare("UPDATE users SET izly_balance = izly_balance - ? WHERE id = ?");
+        $stmt4-&gt;execute([$totalPrix, $userId]);
+        $pdo-&gt;commit();
+        return $commandeId;
+    } catch (Exception $e) {
+        $pdo-&gt;rollBack();
+        return false;}}</pre>
+<h3>Extrait 5 — Génération automatique du menu (Menu.php)</h3>
+<p>Chaque matin (lundi–vendredi), si aucun menu n'existe pour la date du jour, il est créé automatiquement à partir des templates prédéfinis par jour de semaine, sans aucune intervention manuelle.</p>
+<div class="code-label">📄 app/models/Menu.php — méthode getOrCreateMenuDuJour()</div>
+<pre>&lt;?php
+public function getOrCreateMenuDuJour(): array {
+    $pdo  = Database::getConnection();
+    $today = date('Y-m-d');
+    $dow   = (int)date('N'); // 1=Lun … 5=Ven
+
+    // Chercher le menu existant
+    $stmt = $pdo-&gt;prepare("SELECT * FROM menus WHERE jour = ? AND actif = 1");
+    $stmt-&gt;execute([$today]);
+    $menu = $stmt-&gt;fetch();
+
+    if ($menu) return $menu;
+
+    // Weekend : pas de menu
+    if ($dow &gt;= 6) return [];
+
+    // Créer le menu à partir du template du jour de semaine
+    $pdo-&gt;beginTransaction();
+    try {
+        $ins = $pdo-&gt;prepare("INSERT INTO menus (jour, label, actif) VALUES (?, ?, 1)");
+        $label = ['Lundi','Mardi','Mercredi','Jeudi','Vendredi'][$dow - 1];
+        $ins-&gt;execute([$today, "Menu du $label"]);
+        $menuId = (int)$pdo-&gt;lastInsertId();
+
+        // Copier les plats du template
+        $tpl = $pdo-&gt;prepare(
+            "INSERT INTO plats (menu_id, categorie, nom, points, prix_supp, stock, vegetarien, halal, sans_porc)
+             SELECT ?, categorie, nom, points, prix_supp, 50, vegetarien, halal, sans_porc
+             FROM menu_templates WHERE jour_semaine = ?"
+        );
+        $tpl-&gt;execute([$menuId, $dow]);
+        $pdo-&gt;commit();
+
+        $stmt-&gt;execute([$today]);
+        return $stmt-&gt;fetch();
+    } catch (Exception $e) {
+        $pdo-&gt;rollBack();
+        return [];
+    }
+}</pre>
+
+<h3>Extrait 6 — Mode nuit persistant (theme.js)</h3>
+<p>Le mode nuit est géré côté client en JavaScript pur, sans rechargement de page. Le choix est persistan via <code>localStorage</code> et appliqué à la balise <code>&lt;html&gt;</code> via un attribut <code>data-theme</code>.</p>
+<div class="code-label">📄 public/js/theme.js</div>
+<pre>// ── Mode nuit persistant ──────────────────────────────────
+const root    = document.documentElement;
+const btnTheme = document.getElementById('btn-theme');
+
+// Appliquer le thème sauvegardé au chargement
+const savedTheme = localStorage.getItem('theme') || 'light';
+root.setAttribute('data-theme', savedTheme);
+
+btnTheme?.addEventListener('click', () =&gt; {
+    const current = root.getAttribute('data-theme');
+    const next    = current === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    btnTheme.textContent = next === 'dark' ? '☀️' : '🌙';
+});</pre>
+
+<h3>Extrait 7 — Service d'envoi d'e-mails (MailService.php)</h3>
+<p>PHPMailer est utilisé pour envoyer des e-mails HTML via SMTP (Gmail) avec authentification sécurisée TLS, pour la confirmation d'inscription et la réinitialisation de mot de passe.</p>
+<div class="code-label">📄 app/services/MailService.php</div>
+<pre>&lt;?php
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\SMTP;
+
+class MailService {
+    public static function send(string $to, string $subject, string $body): bool {
+        $mail = new PHPMailer(true);
+        try {
+            $mail-&gt;isSMTP();
+            $mail-&gt;Host       = 'smtp.gmail.com';
+            $mail-&gt;SMTPAuth   = true;
+            $mail-&gt;Username   = getenv('MAIL_USER');
+            $mail-&gt;Password   = getenv('MAIL_PASS');
+            $mail-&gt;SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+            $mail-&gt;Port       = 587;
+            $mail-&gt;CharSet    = 'UTF-8';
+
+            $mail-&gt;setFrom('no-reply@crous-versailles.fr', 'CROUS Versailles');
+            $mail-&gt;addAddress($to);
+            $mail-&gt;isHTML(true);
+            $mail-&gt;Subject = $subject;
+            $mail-&gt;Body    = $body;
+            $mail-&gt;send();
+            return true;
+        } catch (Exception $e) {
+            error_log("MailService error: " . $e-&gt;getMessage());
+            return false;
+        }
+    }
+}</pre>
+
+<h3>Extrait 8 — Structure SQL des tables principales</h3>
+<div class="code-label">📄 sql/database.sql — Table users</div>
+<pre>CREATE TABLE IF NOT EXISTS users (
+    id           INT AUTO_INCREMENT PRIMARY KEY,
+    email        VARCHAR(100) NOT NULL UNIQUE,
+    password     VARCHAR(255) NOT NULL,
+    role         ENUM('etudiant','admin') NOT NULL DEFAULT 'etudiant',
+    nom          VARCHAR(100),
+    prenom       VARCHAR(100),
+    boursier     TINYINT(1) DEFAULT 0,
+    izly_balance DECIMAL(6,2) DEFAULT 30.00
+);</pre>
+<div class="code-label">📄 sql/database.sql — Table commandes</div>
+<pre>CREATE TABLE IF NOT EXISTS commandes (
+    id            INT AUTO_INCREMENT PRIMARY KEY,
+    user_id       INT NOT NULL,
+    menu_id       INT NOT NULL,
+    total_pts     INT NOT NULL,
+    total_prix    DECIMAL(6,2) NOT NULL,
+    creneau       VARCHAR(10) NOT NULL,
+    statut        ENUM('en_attente','validee','prete','recuperee','annulee') DEFAULT 'en_attente',
+    alert_student TINYINT(1) DEFAULT 0,
+    created_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (menu_id) REFERENCES menus(id)
+);</pre>
+<div class="code-label">📄 sql/database.sql — Table plats</div>
+<pre>CREATE TABLE IF NOT EXISTS plats (
+    id          INT AUTO_INCREMENT PRIMARY KEY,
+    menu_id     INT NOT NULL,
+    categorie   ENUM('Entrée','Plat principal','Dessert','Supplément') NOT NULL,
+    nom         VARCHAR(150) NOT NULL,
+    points      INT NOT NULL DEFAULT 0,
+    prix_supp   DECIMAL(5,2) DEFAULT NULL,
+    stock       INT NOT NULL DEFAULT 50,
+    vegetarien  TINYINT(1) DEFAULT 0,
+    halal       TINYINT(1) DEFAULT 0,
+    sans_porc   TINYINT(1) DEFAULT 0,
+    FOREIGN KEY (menu_id) REFERENCES menus(id) ON DELETE CASCADE
+);</pre>
+
+<h2 id="h-5-4">5.4 Captures d'écran de l'application</h2>
+
+<h3>Page de connexion</h3>
+<div class="img-block">
+  <img src="login_page (1).png" alt="Page de connexion">
+  <div class="img-caption"><strong>Figure 8</strong> — Page de connexion avec CAPTCHA arithmétique et sélecteur de rôle</div>
+</div>
+<h3>Accueil étudiant</h3>
+<div class="img-block">
+  <img src="vue_front.png" alt="Accueil étudiant">
+  <div class="img-caption"><strong>Figure 9</strong> — Page d'accueil de l'interface étudiant</div>
+</div>
+<h3>Menu du jour — Restaurant ouvert</h3>
+<div class="img-block">
+  <img src="menu_du_jour_si_resto_ouvert.png" alt="Menu du jour - restaurant ouvert">
+  <div class="img-caption"><strong>Figure 10</strong> — Menu du jour avec panier, barre de points et créneaux horaires</div>
+</div>
+<h3>Menu du jour — Restaurant fermé</h3>
+<div class="img-block">
+  <img src="menu_du_jour_si_resto_fermer.png" alt="Menu du jour - restaurant fermé">
+  <div class="img-caption"><strong>Figure 11</strong> — Indicateur de restaurant fermé : commandes désactivées automatiquement</div>
+</div>
+<h3>Mes commandes</h3>
+<div class="img-block">
+  <img src="mes_commandes.png" alt="Page mes commandes">
+  <div class="img-caption"><strong>Figure 12</strong> — Page "Mes commandes" avec suivi des statuts et QR code de retrait</div>
+</div>
+<h3>Mon compte</h3>
+<div class="img-block">
+  <img src="mon_compte.png" alt="Page mon compte">
+  <div class="img-caption"><strong>Figure 13</strong> — Page "Mon compte" avec solde Izly et statistiques personnelles</div>
+</div>
+<h3>Page Avis</h3>
+<div class="img-block">
+  <img src="avis.png" alt="Page avis">
+  <div class="img-caption"><strong>Figure 14</strong> — Page des avis avec système d'étoiles interactif et historique</div>
+</div>
+<h3>Page Réclamations</h3>
+<div class="img-block">
+  <img src="reclamations.png" alt="Page réclamations">
+  <div class="img-caption"><strong>Figure 15</strong> — Page réclamations et suggestions étudiants</div>
+</div>
+<h3>Dashboard Administrateur</h3>
+<div class="img-block">
+  <img src="vue_back.png" alt="Dashboard admin">
+  <div class="img-caption"><strong>Figure 16</strong> — Dashboard administrateur avec KPIs et accès rapides</div>
+</div>
+<h3>Gestion des commandes (Admin)</h3>
+<div class="img-block">
+  <img src="commandes_recus_admin.png" alt="Commandes admin">
+  <div class="img-caption"><strong>Figure 17</strong> — Interface admin de gestion des commandes avec filtres et statuts</div>
+</div>
+<h3>Gestion des menus (Admin)</h3>
+<div class="img-block">
+  <img src="gerer_les_menus_admin.png" alt="Gestion menus admin">
+  <div class="img-caption"><strong>Figure 18</strong> — Interface admin de gestion du menu du jour</div>
+</div>
+
+<!-- ══ SECTION 6 ══ -->
+<div class="section-header" id="section-6">
+  <div class="section-num">Section 06</div>
+  <div class="section-name">Gestion de projet</div>
+</div>
+
+<h2 id="h-6-1">6.1 Organisation de l'équipe</h2>
+<p>L'équipe est composée de <b>5 étudiants</b> en IATC3, chacun responsable d'une fonctionnalité complète du système (front-end + back-end). Cette organisation permet à chaque membre d'avoir une vision globale du développement web, du modèle de données jusqu'à l'interface utilisateur.</p>
+
+<h2 id="h-6-2">6.2 Répartition des tâches</h2>
+<div class="person-block">
+  <div class="person-name-tag">
+    <div class="avatar-sm av-red">H</div>
+    <div><div class="pname">Habib</div><div class="prole">Menu · Commandes · Paiement Izly · Avis · Mon compte · UI globale</div></div>
+  </div>
+  <ul>
+    <li>Front-end : Menu du jour avec filtres alimentaires, panier dynamique JS, système de 6 points, suppléments payants, créneau horaire, contrôle des horaires d'ouverture en temps réel, pagination.</li>
+    <li>Front-end : Suivi des commandes (en cours + historique dépliable), QR code, bouton récupération, annulation avec remboursement Izly.</li>
+    <li>Front-end : Page "Mon compte" (profil, solde Izly, statistiques). Page "Avis" (étoiles interactives, pagination 3/page).</li>
+    <li>Back-end : MenuController, CommandeController (store, annuler, récupérer, marquer perdu), Commande model (transactions SQL), Menu model (getOrCreateMenuDuJour, templates).</li>
+    <li>Back-end Admin : Gestion menus, commandes, stats, avis. Dashboard avec KPIs. Export PDF.</li>
+    <li>UI globale : Mode nuit, cloche de notifications (polling 15s), charte graphique CROUS (#E30613).</li>
+  </ul>
+</div>
+<div class="person-block">
+  <div class="person-name-tag">
+    <div class="avatar-sm av-blue">R</div>
+    <div><div class="pname">Rayen</div><div class="prole">Forum · FAQ</div></div>
+  </div>
+  <ul>
+    <li>Front-end Forum : publication de messages, réponses imbriquées, réactions (👍/👎), signalement de contenu.</li>
+    <li>Front-end FAQ : accordéon par catégorie, recherche, affichage sans authentification.</li>
+    <li>Back-end Admin : gestion et modération du forum. CRUD complet des questions FAQ.</li>
+    <li>Models : ForumComment, ForumReaction, FAQ.</li>
+  </ul>
+</div>
+<div class="person-block">
+  <div class="person-name-tag">
+    <div class="avatar-sm av-green">Y</div>
+    <div><div class="pname">Yassine</div><div class="prole">Authentification · Gestion des utilisateurs</div></div>
+  </div>
+  <ul>
+    <li>Front-end : Page de connexion (sélecteur de rôle, CAPTCHA arithmétique), inscription avec validation, confirmation par e-mail (lien unique tokenisé), réinitialisation du mot de passe.</li>
+    <li>Back-end : AuthController complet. Service PHPMailer (SMTP Gmail, templates HTML e-mails).</li>
+    <li>Back-end Admin : gestion des utilisateurs (liste, blocage, rôles, export PDF). Model User complet.</li>
+  </ul>
+</div>
+<div class="person-block">
+  <div class="person-name-tag">
+    <div class="avatar-sm av-gold" style="font-size:11px;">S&M</div>
+    <div><div class="pname">steeve &amp; Marc</div><div class="prole">Réclamations front-end (steeve) · Réclamations back-office (Marc)</div></div>
+  </div>
+  <ul>
+    <li>steeve — Front-end : formulaire réclamation (types : suggestion / problème), messages flash, liste des réclamations avec statut.</li>
+    <li>Marc — Back-office admin : tableau avec filtres (type, statut), statistiques, changement de statut, suppression, pagination.</li>
+    <li>Model Reclamation partagé : CRUD complet.</li>
+  </ul>
+</div>
+
+<h2 id="h-6-3">6.3 Difficultés rencontrées et solutions</h2>
+<table>
+  <tr><th>Difficulté</th><th>Cause</th><th>Solution</th></tr>
+  <tr>
+    <td><b>Variable $pdo undefined</b></td>
+    <td>La variable n'était pas accessible entre les fichiers PHP inclus</td>
+    <td>Création d'une classe <code>Database</code> avec méthode <code>getConnection()</code>, instanciée dans chaque Controller</td>
+  </tr>
+  <tr>
+    <td><b>Erreur parse PHP heredoc</b></td>
+    <td>L'opérateur <code>===</code> n'est pas autorisé à l'intérieur d'un bloc heredoc</td>
+    <td>Variables calculées avant le heredoc et référencées par leur nom simple</td>
+  </tr>
+  <tr>
+    <td><b>Bug prix suppléments JS</b></td>
+    <td>Scope JavaScript : les variables du panier n'étaient pas accessibles globalement</td>
+    <td>Déclaration sur <code>window.</code> pour les rendre globales. Utilisation de <code>getAttribute()</code> au lieu de <code>dataset</code></td>
+  </tr>
+  <tr>
+    <td><b>Menu absent chaque semaine</b></td>
+    <td>Le SQL insère les menus à la date d'import, qui change chaque semaine</td>
+    <td>Système de <b>menu_templates</b> par jour de semaine + méthode <code>getOrCreateMenuDuJour()</code> automatique</td>
+  </tr>
+  <tr>
+    <td><b>Intégration des parties</b></td>
+    <td>Différences de nommage CSS, routes manquantes dans index.php</td>
+    <td>Revue de code collective, harmonisation de style.css, ajout systématique des routes au routeur central</td>
+  </tr>
+  <tr>
+    <td><b>Créneaux passés non grisés</b></td>
+    <td>La liste déroulante ne se mettait pas à jour dynamiquement</td>
+    <td>Fonction JavaScript <code>setInterval()</code> toutes les secondes pour désactiver les créneaux passés en temps réel</td>
+  </tr>
+</table>
+
+<!-- ══ SECTION 7 ══ -->
+<div class="section-header" id="section-7">
+  <div class="section-num">Section 07</div>
+  <div class="section-name">Fiches horaires</div>
+</div>
+
+<h2 id="h-7-1">7.1 Séances collectives</h2>
+<table>
+  <tr><th>Date</th><th>Tâche réalisée</th><th>Durée</th><th>Participants</th></tr>
+  <tr><td class="td-red"><b>10/02/2026</b></td><td>Décision finale sur le sujet. Définition des besoins. Rédaction du cahier des charges. Choix technologiques (PHP MVC, MySQL, XAMPP).</td><td>3h</td><td><span class="badge badge-green">Tous</span></td></tr>
+  <tr><td class="td-red"><b>19/02/2026</b></td><td>Révision et finalisation des fonctionnalités. Concertation sur les options avancées. Division des tâches.</td><td>3h</td><td><span class="badge badge-green">Tous</span></td></tr>
+  <tr><td class="td-red"><b>26/02/2026</b></td><td>Réalisation des diagrammes UML : cas d'utilisation, classes, séquence, états. Revue collective et corrections.</td><td>3h</td><td><span class="badge badge-green">Tous</span></td></tr>
+  <tr><td class="td-red"><b>10/03/2026</b></td><td>Début du développement back-end. Mise en place de la base de données, des Controllers et Models. Point d'avancement.</td><td>3h</td><td><span class="badge badge-green">Tous</span></td></tr>
+  <tr><td class="td-red"><b>19/03/2026</b></td><td>Push Git des parties terminées. Intégration progressive des modules. Résolution des premiers conflits.</td><td>3h</td><td><span class="badge badge-green">Tous</span></td></tr>
+  <tr><td class="td-red"><b>26/03/2026</b></td><td>Validation de la partie back-end. Début du développement front-end pour chaque membre. Suivi et aide.</td><td>3h</td><td><span class="badge badge-green">Tous</span></td></tr>
+  <tr><td class="td-red"><b>02/04/2026</b></td><td>Intégration complète. Ajout des options avancées : CAPTCHA (Yassine), mode nuit/notifications (Habib), filtres alimentaires (Habib).</td><td>3h</td><td><span class="badge badge-yellow">Habib, steeve, Marc</span></td></tr>
+  <tr><td class="td-red"><b>07/04/2026</b></td><td>Tests finaux et correction des derniers bugs. Préparation de la présentation (slides, répartition des prises de parole).</td><td>3h</td><td><span class="badge badge-green">Tous</span></td></tr>
+  <tr><td class="td-red"><b>09/04/2026</b></td><td>Présentation finale du projet devant le jury / le professeur.</td><td>2h</td><td><span class="badge badge-green">Tous</span></td></tr>
+</table>
+
+<h2 id="h-7-2">7.2 Tâches individuelles (hors séances)</h2>
+<table>
+  <tr><th>Période</th><th>Tâche réalisée</th><th>Durée est.</th><th>Responsable</th></tr>
+  <tr><td>Mars 2026</td><td>MenuController, MenuModel (templates, getOrCreateMenuDuJour, filtres, pagination)</td><td>6h</td><td><span class="badge badge-red">Habib</span></td></tr>
+  <tr><td>Mars 2026</td><td>CommandeController (store, annuler, récupérer, perdu), panier JS dynamique, système 6 points</td><td>8h</td><td><span class="badge badge-red">Habib</span></td></tr>
+  <tr><td>Mars–Avr.</td><td>Page Mon compte, solde Izly, synchronisation, statistiques perso, mode nuit, notifications</td><td>5h</td><td><span class="badge badge-red">Habib</span></td></tr>
+  <tr><td>Avr. 2026</td><td>AvisController + Model + Vue (étoiles, pagination, back-office avis)</td><td>4h</td><td><span class="badge badge-red">Habib</span></td></tr>
+  <tr><td>Mars 2026</td><td>ForumController, ForumComment model, vue front + réponses imbriquées + réactions</td><td>6h</td><td><span class="badge badge-blue">Rayen</span></td></tr>
+  <tr><td>Mars 2026</td><td>FAQController, FAQ model, vue front accordéon + recherche, back-office FAQ</td><td>4h</td><td><span class="badge badge-blue">Rayen</span></td></tr>
+  <tr><td>Fév.–Mars</td><td>AuthController complet (login CAPTCHA, register, confirm email, reset password)</td><td>6h</td><td><span class="badge badge-green">Yassine</span></td></tr>
+  <tr><td>Mars 2026</td><td>MailService.php (PHPMailer SMTP Gmail), templates HTML e-mails, logs</td><td>4h</td><td><span class="badge badge-green">Yassine</span></td></tr>
+  <tr><td>Mars 2026</td><td>AdminUsersController, User model complet, vues admin users, export PDF</td><td>4h</td><td><span class="badge badge-green">Yassine</span></td></tr>
+  <tr><td>Mars 2026</td><td>ReclamationController (front), vue formulaire réclamation, messages flash</td><td>4h</td><td><span class="badge badge-yellow">steeve</span></td></tr>
+  <tr><td>Avr. 2026</td><td>Vue admin réclamations (tableau, filtres, statuts, pagination, statistiques)</td><td>4h</td><td><span class="badge badge-yellow">Marc</span></td></tr>
+</table>
+
+<h2 id="h-7-3">7.3 Diagramme de Gantt</h2>
+<div class="img-block">
+  <img src="diagramme_de_Gantt.png" alt="Diagramme de Gantt">
+  <div class="img-caption"><strong>Figure 19</strong> — Diagramme de Gantt : planification du projet sur 2 mois</div>
+</div>
+
+<!-- ══ SECTION 8 ══ -->
+<div class="section-header" id="section-8">
+  <div class="section-num">Section 08</div>
+  <div class="section-name">Utilisation des outils IA et prompts</div>
+</div>
+
+<h2 id="h-8-1">8.1 Outils utilisés</h2>
+<p>Durant le développement du projet, l'équipe a utilisé <b>Claude</b> comme assistant de développement pour plusieurs types de tâches : assistance au code PHP, débogage, génération de diagrammes, et aide à la rédaction de documentation.</p>
+<div class="box box-yellow">
+  <div class="box-title">Note importante</div>
+  Les outils IA ont été utilisés comme assistants — toutes les décisions d'architecture, de conception et de validation ont été prises par les étudiants. Le code généré a été systématiquement relu, compris, testé et adapté à nos besoins spécifiques.
+</div>
+
+<h2 id="h-8-2">8.2 Exemples de prompts utilisés</h2>
+
+<h3>Prompt 1 — Génération d'un diagramme UML de cas d'utilisation</h3>
+<div class="prompt-label">💬 Prompt utilisé</div>
+<div class="prompt-box">Je développe une application PHP MVC pour la commande de repas au CROUS de Versailles. Le système a deux acteurs : un étudiant et un admin. L'étudiant peut : se connecter, consulter le menu du jour, composer un repas (max 6 points : entrée 2pts + plat 3pts + dessert 1pt), ajouter des suppléments payants (1€), choisir un créneau horaire (8h-13h15), payer via Izly, suivre ses commandes, laisser des avis, faire des réclamations, utiliser le forum et la FAQ. L'admin peut : gérer les menus, les commandes (changer les statuts), les utilisateurs, les réclamations, les avis et les statistiques. Génère-moi un diagramme de cas d'utilisation UML complet pour ce système.</div>
+
+<h3>Prompt 2 — Génération d'un diagramme d'activité</h3>
+<div class="prompt-label">💬 Prompt utilisé</div>
+<div class="prompt-box">Génère-moi un diagramme SVG propre pour le diagramme d'activité du processus de commande de repas au CROUS. Le flux doit montrer : connexion (avec décision CAPTCHA OK/non), consultation du menu, composition du repas (avec décision ≤6 points), choix du créneau, confirmation et paiement. Utilise deux swimlanes : "Étudiant" (bleu) et "Système/Back-end" (rouge #E30613). Style professionnel, fond blanc, flèches claires.</div>
+
+<!-- ══ SECTION 9 ══ -->
+<div class="section-header" id="section-9">
+  <div class="section-num">Section 09</div>
+  <div class="section-name">Conclusion</div>
+</div>
+
+<h2 id="h-9-1">9.1 Bilan du projet</h2>
+<p>Ce projet nous a permis de concevoir et développer de A à Z une application web complète, réaliste et fonctionnelle, répondant à un besoin concret de la vie étudiante. La plateforme CROUS Versailles couvre l'ensemble du cycle de commande d'un repas : de la consultation du menu jusqu'à la récupération du plateau, en passant par le paiement Izly et la gestion des créneaux horaires.</p>
+<p>Le travail en équipe de 5 personnes avec une architecture MVC rigoureuse nous a obligés à structurer notre code dès le début, à communiquer régulièrement sur nos avancées, et à intégrer nos modules de manière progressive et contrôlée via Git.</p>
+
+<h2 id="h-9-2">9.2 Compétences acquises</h2>
+<ul>
+  <li><b>Conception UML</b> : maîtrise des diagrammes de cas d'utilisation, classes, séquence, activité et états.</li>
+  <li><b>Architecture MVC</b> : implémentation manuelle du patron MVC en PHP sans framework, routeur central, middleware de sécurité.</li>
+  <li><b>Développement back-end</b> : PHP 8, PDO, transactions SQL, gestion de sessions, PHPMailer, API JSON.</li>
+  <li><b>Développement front-end</b> : HTML5, CSS3 (variables, responsive), JavaScript (Fetch API, DOM, localStorage, setInterval).</li>
+  <li><b>Gestion de projet</b> : organisation en équipe, répartition des tâches, versionnement Git, intégration continue.</li>
+  <li><b>Sécurité web</b> : CAPTCHA, requêtes préparées PDO (anti-injection SQL), contrôle d'accès par rôle, confirmation e-mail.</li>
+</ul>
+
+<h2 id="h-9-3">9.3 Limites du système</h2>
+<ul>
+  <li>Le paiement Izly est <b>simulé</b> : en production, une intégration avec l'API officielle Izly serait nécessaire.</li>
+  <li>Les mots de passe sont stockés sans hachage fort dans la version actuelle (simplification pédagogique) ; en production, <code>password_hash()</code> est obligatoire.</li>
+  <li>L'application est hébergée localement (XAMPP) sans serveur de production ni HTTPS.</li>
+  <li>Le QR code de retrait est généré visuellement mais n'est pas scannable par un vrai scanner.</li>
+</ul>
+
+<h2 id="h-9-4">9.4 Perspectives futures</h2>
+<ul>
+  <li><b>Court terme</b> : Intégration de l'API Izly officielle, QR code fonctionnel (ZXing), application mobile PWA, hachage des mots de passe.</li>
+  <li><b>Moyen terme</b> : Chatbot IA dans le forum, gestion multi-restaurants CROUS, notifications push navigateur.</li>
+  <li><b>Long terme</b> : Déploiement sur serveur CROUS réel avec HTTPS, API REST pour intégration Izly officielle, prédiction de la demande par machine learning.</li>
+</ul>
+
+<!-- ══ SECTION 10 ══ -->
+<div class="section-header" id="section-10">
+  <div class="section-num">Section 10</div>
+  <div class="section-name">Annexes</div>
+</div>
+
+<h2>Annexe A — Récapitulatif des tables de la base de données</h2>
+<table>
+  <tr><th>Table</th><th>Colonnes principales</th><th>Rôle</th></tr>
+  <tr><td><b>users</b></td><td>id, email, password, role, nom, prenom, boursier, izly_balance</td><td>Comptes étudiants et admins</td></tr>
+  <tr><td><b>menus</b></td><td>id, jour, label, actif</td><td>Menus du jour (un par date)</td></tr>
+  <tr><td><b>plats</b></td><td>id, menu_id, categorie, nom, points, prix_supp, stock, vegetarien, halal…</td><td>Plats de chaque menu</td></tr>
+  <tr><td><b>commandes</b></td><td>id, user_id, menu_id, total_pts, total_prix, creneau, statut</td><td>Commandes des étudiants</td></tr>
+  <tr><td><b>commande_plats</b></td><td>commande_id, plat_id</td><td>Liaison commandes ↔ plats (N-N)</td></tr>
+  <tr><td><b>menu_templates</b></td><td>jour_semaine, categorie, nom, points…</td><td>Plats prédéfinis par jour</td></tr>
+  <tr><td><b>forum_comments</b></td><td>id, user_id, content, parent_id, signale</td><td>Messages du forum</td></tr>
+  <tr><td><b>forum_reactions</b></td><td>comment_id, user_id, type</td><td>Réactions (👍/👎) forum</td></tr>
+  <tr><td><b>faq</b></td><td>id, question, reponse, categorie, ordre</td><td>Questions fréquentes</td></tr>
+  <tr><td><b>reclamations</b></td><td>id, nom, type, message, statut</td><td>Réclamations étudiants</td></tr>
+  <tr><td><b>avis</b></td><td>id, user_id, titre, description, note</td><td>Avis et notes</td></tr>
+</table>
+
+<h2>Annexe B — Récapitulatif des Controllers</h2>
+<table>
+  <tr><th>Controller</th><th>Rôle</th><th>Méthodes principales</th></tr>
+  <tr><td>AuthController</td><td>Authentification</td><td>login(), logout(), register(), confirmEmail(), resetPassword()</td></tr>
+  <tr><td>MenuController</td><td>Affichage menu</td><td>index()</td></tr>
+  <tr><td>CommandeController</td><td>Gestion commandes</td><td>index(), store(), annuler(), recuperer(), notifications()</td></tr>
+  <tr><td>AvisController</td><td>Avis étudiants</td><td>index(), store(), delete()</td></tr>
+  <tr><td>ReclamationController</td><td>Réclamations</td><td>index(), store()</td></tr>
+  <tr><td>ForumController</td><td>Forum</td><td>index(), store(), react()</td></tr>
+  <tr><td>FAQController</td><td>FAQ</td><td>index()</td></tr>
+  <tr><td>MonCompteController</td><td>Profil étudiant</td><td>index(), update(), syncIzly()</td></tr>
+  <tr><td>AdminController</td><td>Back-office principal</td><td>index(), commandes(), plats(), stats(), reclamations(), avis(), kpis()</td></tr>
+  <tr><td>AdminUsersController</td><td>Gestion users</td><td>index(), updateRole(), toggleBlock()</td></tr>
+  <tr><td>AdminForumController</td><td>Modération forum</td><td>index(), delete()</td></tr>
+  <tr><td>AdminFAQController</td><td>Gestion FAQ</td><td>index(), store(), update(), delete()</td></tr>
+  <tr><td>HomeController</td><td>Accueil (étudiant / admin)</td><td>index()</td></tr>
+</table>
+
+<h2>Annexe C — Références bibliographiques</h2>
+<ul>
+  <li>PHPMailer : <code>https://github.com/PHPMailer/PHPMailer</code></li>
+  <li>Site officiel CROUS Versailles : <code>https://www.crous-versailles.fr/</code></li>
+  <li>Site Izly : <code>https://www.izly.fr/</code></li>
+</ul>
+
+
+</div><!-- /.content -->
+</div><!-- /.page -->
+
+<script>
+// ── Numérotation dynamique des sections dans la TdM ────────────────────────
+// Ajoute un indicateur de page scrollée en bas à droite
+(function() {
+  const badge = document.getElementById('page-num-display');
+  if (!badge) return;
+
+  // Liste des ancres de section dans l'ordre
+  const anchors = [
+    { id: 'section-1',  label: 'Section 1 — Introduction' },
+    { id: 'section-2',  label: 'Section 2 — Fonctionnel' },
+    { id: 'section-3',  label: 'Section 3 — Technologies' },
+    { id: 'section-4',  label: 'Section 4 — UML' },
+    { id: 'section-5',  label: 'Section 5 — Implémentation' },
+    { id: 'section-6',  label: 'Section 6 — Gestion de projet' },
+    { id: 'section-7',  label: 'Section 7 — Fiches horaires' },
+    { id: 'section-8',  label: 'Section 8 — Outils IA' },
+    { id: 'section-9',  label: 'Section 9 — Conclusion' },
+    { id: 'section-10', label: 'Section 10 — Annexes' },
+  ];
+
+  // Total de pages (numéros statiques comme dans la TdM)
+  const pageNums = [3, 5, 8, 11, 16, 23, 26, 28, 29, 30];
+
+  function updateBadge() {
+    const scrollY = window.scrollY + window.innerHeight / 3;
+    let current = 0;
+    for (let i = 0; i < anchors.length; i++) {
+      const el = document.getElementById(anchors[i].id);
+      if (el && el.getBoundingClientRect().top + window.scrollY <= scrollY) {
+        current = i;
+      }
+    }
+    // Couverture / TdM : page 1-2
+    const coverEl = document.querySelector('.cover');
+    const tocEl   = document.querySelector('.toc-page');
+    const coverBottom = coverEl ? coverEl.getBoundingClientRect().bottom + window.scrollY : 0;
+    const tocBottom   = tocEl   ? tocEl.getBoundingClientRect().bottom   + window.scrollY : 0;
+    const absScroll   = window.scrollY + 100;
+
+    if (absScroll < coverBottom) {
+      badge.textContent = 'Page 1';
+    } else if (absScroll < tocBottom) {
+      badge.textContent = 'Page 2';
+    } else {
+      badge.textContent = 'p. ' + pageNums[current];
+    }
+  }
+
+  window.addEventListener('scroll', updateBadge, { passive: true });
+  updateBadge();
+})();
+
+// ── Fonction Export PDF ───────────────────────────────────────────────────────
+function exportPDF() {
+  const btn = document.getElementById('btn-pdf');
+  btn.textContent = '⏳ Génération…';
+  btn.disabled = true;
+
+  // Petit délai pour laisser le navigateur se préparer
+  setTimeout(() => {
+    window.print();
+    // Restaurer le bouton après fermeture dialogue impression
+    setTimeout(() => {
+      btn.innerHTML = '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width:18px;height:18px;fill:white;flex-shrink:0"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 1.5L18.5 9H13V3.5zM12 17.5l-3-3h2V12h2v2.5h2l-3 3z"/></svg> Exporter PDF';
+      btn.disabled = false;
+    }, 1500);
+  }, 200);
+}
+</script>
+
+</body>
+</html>

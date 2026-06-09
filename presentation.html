@@ -247,6 +247,15 @@
       }
     }
 
+    .isty-logo-top-left {
+      position: absolute;
+      top: 32px;
+      left: 32px;
+      height: 50px;
+      z-index: 100;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+    }
+
     .diagram-img {
       max-width: 90%;
       max-height: 72vh;
@@ -983,6 +992,70 @@
       text-transform: uppercase;
       margin-bottom: 12px;
     }
+    /* ── Print Styles ───────────────────────────────────────── */
+    @media print {
+      @page {
+        size: landscape;
+        margin: 0;
+      }
+
+      html,
+      body,
+      #deck {
+        overflow: visible !important;
+        height: auto !important;
+        background: #000 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .slide {
+        position: relative !important;
+        display: flex !important;
+        opacity: 1 !important;
+        transform: none !important;
+        page-break-after: always !important;
+        height: 100vh !important;
+        width: 100vw !important;
+        pointer-events: none !important;
+      }
+
+      #nav-prev,
+      #nav-next,
+      #progress-bar,
+      #slide-counter,
+      #keys-hint,
+      #image-modal,
+      .export-btn {
+        display: none !important;
+      }
+    }
+
+    .export-btn {
+      position: fixed;
+      bottom: 20px;
+      left: 28px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 11px;
+      cursor: pointer;
+      z-index: 100;
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .export-btn:hover {
+      background: var(--red);
+      border-color: var(--red);
+    }
   </style>
 </head>
 
@@ -994,10 +1067,11 @@
        SLIDE 1 — COVER
   ══════════════════════════════════════════ -->
     <div class="slide slide-cover active" data-index="0">
+      <img src="logo_isty.jpg" alt="Logo ISTY" class="isty-logo-top-left">
       <div class="cover-deco"></div>
       <div class="cover-deco2"></div>
       <img src="Logo_Crous_vectorisé.svg.png" alt="Logo CROUS" class="cover-logo">
-      <span class="cover-tag">Licence ATC-STIC · Projet Web</span>
+
       <h1 class="cover-title">Plateforme de commande<br><span>CROUS Versailles</span></h1>
       <p class="cover-subtitle">Système de commande de repas en ligne pour les étudiants du restaurant universitaire de
         Versailles</p>
@@ -1148,16 +1222,7 @@
             <li>Traiter réclamations et avis</li>
           </ul>
         </div>
-        <div class="card">
-          <div class="card-title">Technique</div>
-          <ul class="item-list mt-8">
-            <li>Architecture MVC propre</li>
-            <li>PHP + MySQL sur XAMPP</li>
-            <li>Interface responsive</li>
-            <li>Sécurité : sessions, CAPTCHA, mail</li>
-            <li>Travail collaboratif Git</li>
-          </ul>
-        </div>
+
       </div>
     </div>
 
@@ -1208,8 +1273,8 @@
               <li>Suppléments payants (1€) après 6 points</li>
               <li>Créneau horaire obligatoire (8h – 13h15)</li>
               <li>QR code de retrait unique par commande</li>
-              <li>Mode nuit + notifications en temps réel</li>
-              <li>Commandes marquées "perdues" si non récupérées</li>
+
+
             </ul>
           </div>
         </div>
@@ -1248,7 +1313,7 @@
           <div class="card">
             <div class="card-title">Besoins non-fonctionnels</div>
             <ul class="item-list mt-8">
-              <li>Interface <strong>responsive</strong> (mobile/desktop)</li>
+              <li>Interface <strong>responsive</strong> </li>
               <li>Sécurité : CAPTCHA, validation e-mail, sessions</li>
               <li>Performance : requêtes SQL optimisées</li>
               <li>Accessibilité : mode nuit, contrastes</li>
@@ -1419,19 +1484,32 @@
       </div>
     </div>
 
-    <!-- SLIDE — Diagramme de Classe -->
+    <!-- SLIDE — Diagramme de Gantt -->
     <div class="slide slide-content" data-index="11">
       <div class="slide-header">
-        <div class="slide-icon">📊</div>
-        <h2 class="slide-title">Conception — Diagramme de Classe</h2>
+        <div class="slide-icon">📅</div>
+        <h2 class="slide-title">Conception — Diagramme de Gantt</h2>
       </div>
       <div class="slide-body flex-col" style="justify-content: center; align-items: center; width: 100%;">
-        <img src="diagramme_de_classe.png" alt="Diagramme de Classe" class="diagram-img">
+        <img src="diagramme_de_Gantt.png" alt="Diagramme de Gantt" class="diagram-img">
+      </div>
+    </div>
+
+    <!-- SLIDE — Diagramme de cas d'Utilisation -->
+    <div class="slide slide-content" data-index="14">
+      <div class="slide-header">
+        <div class="slide-icon">⏱️</div>
+        <h2 class="slide-title">Conception — Diagramme de cas d'Utilisation</h2>
+      </div>
+      <div class="slide-body flex-col" style="justify-content: center;
+align-items: center; width: 100%;">
+        <img src="diagramme_de_cas_d'utulisation.png" alt="Diagramme
+de cas d'Utilisation" class="diagram-img">
       </div>
     </div>
 
     <!-- SLIDE — Diagramme d'État -->
-    <div class="slide slide-content" data-index="12">
+    <div class="slide slide-content" data-index="13">
       <div class="slide-header">
         <div class="slide-icon">🔄</div>
         <h2 class="slide-title">Conception — Diagramme d'État (Commande)</h2>
@@ -1441,19 +1519,10 @@
       </div>
     </div>
 
-    <!-- SLIDE — Diagramme de Séquence -->
-    <div class="slide slide-content" data-index="13">
-      <div class="slide-header">
-        <div class="slide-icon">⏱️</div>
-        <h2 class="slide-title">Conception — Diagramme de Séquence</h2>
-      </div>
-      <div class="slide-body flex-col" style="justify-content: center; align-items: center; width: 100%;">
-        <img src="diagramme_de_sequence.png" alt="Diagramme de Séquence" class="diagram-img">
-      </div>
-    </div>
+
 
     <!-- SLIDE — Technologies -->
-    <div class="slide slide-content" data-index="14">
+    <div class="slide slide-content" data-index="15">
       <div class="slide-header">
         <div class="slide-icon">⚙️</div>
         <h2 class="slide-title">Technologies utilisées</h2>
@@ -1493,7 +1562,7 @@
             <li><strong>phpMyAdmin</strong> — Gestion de la base de données</li>
             <li><strong>Git / GitHub</strong> — Contrôle de version</li>
             <li><strong>VS Code</strong> — Éditeur de code</li>
-            <li><strong>MVC Pattern</strong> — Architecture logicielle</li>
+
           </ul>
           <div class="tech-row">
             <img src="xampp.png" alt="XAMPP" class="tech-logo">
@@ -1507,14 +1576,14 @@
     <!-- ══════════════════════════════════════════
        SECTION 04 — RÉALISATION
   ══════════════════════════════════════════ -->
-    <div class="slide slide-section" data-index="15">
+    <div class="slide slide-section" data-index="16">
       <span class="section-label">Section 04</span>
       <h2 class="section-title">Réalisation</h2>
       <div class="section-num">04</div>
     </div>
 
     <!-- SLIDE — Répartition des tâches -->
-    <div class="slide slide-content" data-index="16">
+    <div class="slide slide-content" data-index="17">
       <div class="slide-header">
         <div class="slide-icon">👥</div>
         <h2 class="slide-title">Répartition des tâches — Équipe de 5</h2>
@@ -1586,7 +1655,7 @@
     </div>
 
     <!-- SLIDE — Habib (1/2) : Menu & Commandes -->
-    <div class="slide slide-content" data-index="17">
+    <div class="slide slide-content" data-index="18">
       <div class="slide-header">
         <div class="slide-icon" style="background:rgba(227,6,19,0.2)">H</div>
         <h2 class="slide-title">Habib — Menu du jour & Commandes</h2>
@@ -1596,23 +1665,23 @@
           <div class="card card-red">
             <div class="card-title">🍽️ Menu du jour (Front)</div>
             <ul class="item-list mt-8 text-sm">
-              <li>Affichage dynamique depuis MySQL par <strong>date du jour</strong></li>
-              <li>Création automatique si absent (menus templates par jour)</li>
+              <li>Affichage dynamique du menu <strong>date du jour</strong></li>
+
               <li>Filtres : végétarien, halal, sans porc, sans gluten</li>
               <li>Recherche par nom de plat</li>
               <li>Indicateur de stock en temps réel (disponible / épuisé)</li>
               <li>Calories et allergènes sur chaque plat</li>
-              <li><strong>Pagination</strong> (6 plats par page)</li>
+
               <li>Message spécifique si <strong>weekend</strong></li>
             </ul>
           </div>
           <div class="card">
             <div class="card-title">📦 Commandes (Front)</div>
             <ul class="item-list mt-8 text-sm">
-              <li>Panier dynamique JS (plats + suppléments payants 1€)</li>
-              <li>Barre de points (max 6) avec couleur progressive</li>
+              <li>Panier dynamique </li>
+              <li>Barre de points (max 6) </li>
               <li>Créneau horaire <strong>obligatoire</strong></li>
-              <li>Créneaux passés automatiquement désactivés</li>
+
               <li>Bouton payer bloqué si restaurant <strong>fermé</strong> (8h–13h15)</li>
               <li>Popup confirmation + popup succès</li>
               <li>Suivi commandes : en cours + historique <strong>dépliable</strong></li>
@@ -1643,7 +1712,7 @@
     </div>
 
     <!-- SLIDE — Habib (2/2) : Paiement, Mon compte, Avis -->
-    <div class="slide slide-content" data-index="18">
+    <div class="slide slide-content" data-index="19">
       <div class="slide-header">
         <div class="slide-icon" style="background:rgba(227,6,19,0.2)">H</div>
         <h2 class="slide-title">Habib — Paiement · Mon compte · UI</h2>
@@ -1658,7 +1727,7 @@
               <li>Bouton bloqué si <strong>solde insuffisant</strong></li>
               <li>Bouton "Actualiser mon solde" (synchro simulée Izly)</li>
               <li>Remboursement automatique si annulation</li>
-              <li>Tarif boursier (1€) vs tarif normal (3,30€)</li>
+
             </ul>
           </div>
           <div class="card">
@@ -1677,9 +1746,9 @@
             <ul class="item-list mt-8 text-sm">
               <li><strong>Mode nuit</strong> — bascule thème clair/sombre</li>
               <li><strong>Cloche 🔔</strong> — notifications temps réel (polling 15s)</li>
-              <li>Dashboard admin avec KPIs et répartition créneaux</li>
+
               <li>Horloge du restaurant en temps réel</li>
-              <li>Toasts de confirmation après actions</li>
+
             </ul>
           </div>
         </div>
@@ -1687,7 +1756,7 @@
     </div>
 
     <!-- SLIDE — Rayen : Forum & FAQ -->
-    <div class="slide slide-content" data-index="19">
+    <div class="slide slide-content" data-index="20">
       <div class="slide-header">
         <div class="slide-icon" style="background:rgba(59,130,246,0.2)">R</div>
         <h2 class="slide-title">Rayen — Forum & FAQ</h2>
@@ -1709,7 +1778,7 @@
             <div class="card-title" style="color:#93c5fd;">❓ FAQ (Front)</div>
             <ul class="item-list mt-8 text-sm">
               <li>Questions fréquentes par catégorie</li>
-              <li>Accordéon dépliable (ouvre/ferme)</li>
+
               <li>Recherche dans les questions</li>
 
             </ul>
@@ -1740,7 +1809,7 @@
     </div>
 
     <!-- SLIDE — Yassine : Auth & Users -->
-    <div class="slide slide-content" data-index="20">
+    <div class="slide slide-content" data-index="21">
       <div class="slide-header">
         <div class="slide-icon" style="background:rgba(22,163,74,0.2)">Y</div>
         <h2 class="slide-title">Yassine — Authentification & Utilisateurs</h2>
@@ -1752,7 +1821,7 @@
             <ul class="item-list mt-8 text-sm">
               <li>Page de connexion avec sélecteur de rôle (étudiant / admin)</li>
               <li>Page d'inscription (register)</li>
-              <li>Validation des champs côté serveur</li>
+
               <li><strong>CAPTCHA</strong> — Protection anti-bot sur le formulaire</li>
               <li><strong>Validation par mail</strong> — Confirmation e-mail à l'inscription</li>
               <li>Mot de passe oublié avec lien de réinitialisation</li>
@@ -1762,9 +1831,9 @@
             <div class="card-title" style="color:#4ade80;">📧 Service Mail (PHPMailer)</div>
             <ul class="item-list mt-8 text-sm">
               <li>Envoi automatique à l'inscription</li>
-              <li>Lien de confirmation unique (token)</li>
+
               <li>E-mail de réinitialisation mot de passe</li>
-              <li>Logs des envois dans <strong>logs/emails.log</strong></li>
+
             </ul>
           </div>
         </div>
@@ -1773,7 +1842,7 @@
             <div class="card-title">⚙️ Gestion Utilisateurs (Admin)</div>
             <ul class="item-list mt-8 text-sm">
               <li>Liste de tous les étudiants inscrits</li>
-              <li>Bloquer / débloquer un compte</li>
+
               <li>Gérer les rôles (étudiant / admin)</li>
               <li>Voir le statut de validation e-mail</li>
               <li><strong>Export PDF</strong> de la liste des utilisateurs</li>
@@ -1783,9 +1852,9 @@
             <div class="card-title">🔒 Sécurité globale</div>
             <ul class="item-list mt-8 text-sm">
               <li>Sessions PHP sécurisées</li>
-              <li>Middleware rôles dans le routeur</li>
+
               <li>Accès admin bloqué aux étudiants (403)</li>
-              <li>Mots de passe hashés (password_hash)</li>
+
             </ul>
           </div>
         </div>
@@ -1793,7 +1862,7 @@
     </div>
 
     <!-- SLIDE — Steve & Marc : Réclamations -->
-    <div class="slide slide-content" data-index="21">
+    <div class="slide slide-content" data-index="22">
       <div class="slide-header">
         <div class="slide-icon" style="background:rgba(245,158,11,0.2)">SM</div>
         <h2 class="slide-title">Steve & Marc — Réclamations</h2>
@@ -1805,8 +1874,8 @@
             <ul class="item-list mt-8 text-sm">
               <li>Formulaire complet : <strong>nom, type, message</strong></li>
               <li>Deux types : 💡 Suggestion ou 🚨 Problème</li>
-              <li>Sélecteur radio visuel (boutons stylisés)</li>
-              <li>Panneau d'information "Comment ça marche ?"</li>
+
+
               <li>Messages flash : succès / erreur</li>
               <li>Liste des réclamations récentes visible par l'étudiant</li>
               <li>Nom pré-rempli depuis le compte connecté</li>
@@ -1823,7 +1892,7 @@
               <li>Changement de statut direct dans le tableau</li>
               <li>3 statuts : 🔴 Nouvelle · 🟡 En cours · 🟢 Traitée</li>
               <li>Suppression avec confirmation</li>
-              <li><strong>Pagination</strong> (10 par page)</li>
+
             </ul>
           </div>
         </div>
@@ -1831,7 +1900,7 @@
     </div>
 
     <!-- SLIDE — Steve & Marc : Avis -->
-    <div class="slide slide-content" data-index="22">
+    <div class="slide slide-content" data-index="23">
       <div class="slide-header">
         <div class="slide-icon" style="background:rgba(245,158,11,0.2)">SM</div>
         <h2 class="slide-title">Steve & Marc — Avis</h2>
@@ -1865,14 +1934,14 @@
     <!-- ══════════════════════════════════════════
        SECTION 05 — BILAN
   ══════════════════════════════════════════ -->
-    <div class="slide slide-section" data-index="23">
+    <div class="slide slide-section" data-index="24">
       <span class="section-label">Section 05</span>
       <h2 class="section-title">Bilan du projet</h2>
       <div class="section-num">05</div>
     </div>
 
     <!-- SLIDE — Difficultés -->
-    <div class="slide slide-content" data-index="24">
+    <div class="slide slide-content" data-index="25">
       <div class="slide-header">
         <div class="slide-icon">⚡</div>
         <h2 class="slide-title">Difficultés rencontrées & Solutions apportées</h2>
@@ -1922,7 +1991,7 @@
     </div>
 
     <!-- SLIDE — Méthode de travail -->
-    <div class="slide slide-content" data-index="25">
+    <div class="slide slide-content" data-index="26">
       <div class="slide-header">
         <div class="slide-icon">🤝</div>
         <h2 class="slide-title">Méthode de travail</h2>
@@ -1962,7 +2031,7 @@
     </div>
 
     <!-- SLIDE — Améliorations futures -->
-    <div class="slide slide-content" data-index="26">
+    <div class="slide slide-content" data-index="27">
       <div class="slide-header">
         <div class="slide-icon">🚀</div>
         <h2 class="slide-title">Améliorations envisagées</h2>
@@ -2002,7 +2071,7 @@
     <!-- ══════════════════════════════════════════
        SLIDE FINAL — CONCLUSION
   ══════════════════════════════════════════ -->
-    <div class="slide slide-closing" data-index="27">
+    <div class="slide slide-closing" data-index="28">
       <div class="cover-deco"></div>
       <div class="cover-deco2"></div>
       <h2 class="closing-title">Merci pour votre attention</h2>
@@ -2026,10 +2095,14 @@
   <button id="nav-prev">‹</button>
   <button id="nav-next">›</button>
   <div id="progress-bar"></div>
-  <div id="slide-counter">1 / 28</div>
+  <div id="slide-counter">1 / 29</div>
   <div id="keys-hint">
-    <span class="key">←</span> <span class="key">→</span> Naviguer &nbsp;|&nbsp; <span class="key">F</span> Plein écran
+    <span class="key">←</span> <span class="key">→</span> Naviguer &nbsp;|&nbsp; <span class="key">F</span> Plein écran &nbsp;|&nbsp; <span class="key">P</span> PDF
   </div>
+
+  <button class="export-btn" id="btn-export">
+    <span>📄</span> EXPORTER PDF
+  </button>
 
   <!-- Fullscreen Modal -->
   <div id="image-modal">
@@ -2060,7 +2133,13 @@
         if (!document.fullscreenElement) document.documentElement.requestFullscreen();
         else document.exitFullscreen();
       }
+      if (e.key === 'p' || e.key === 'P') {
+        window.print();
+      }
     });
+
+    // Export PDF
+    document.getElementById('btn-export').addEventListener('click', () => window.print());
 
     // Touch swipe
     let tx = 0;
